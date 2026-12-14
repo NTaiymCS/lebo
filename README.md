@@ -1,2 +1,40 @@
 # lebo
-A browser-based notebook for practicing Lebanese Arabic in transliteration and French.
+
+A small study notebook for Lebanese Arabic and French. The Lebanese course uses the spelling people use in texts, so you can type **Mar7aba** or **Kifak** with an English keyboard.
+
+## Run it on Windows
+
+1. Install Python 3.12 with the Windows launcher.
+2. Download and extract this repository, or clone it.
+3. Double-click **start.bat**. Leave the terminal open and visit [localhost](http://127.0.0.1:8000).
+
+The first run installs the dependencies in a virtual environment. The first recording downloads the multilingual Whisper base model from Hugging Face. After that, the model runs locally on the CPU. There are no API keys, paid services or hosting accounts to set up.
+
+### Run from a terminal
+
+From the repository folder, with Python 3.12 and a virtual environment active, run
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+## Studying
+
+Each language has 18 lessons. The timer aims for 15 minutes of guided study and 15 minutes of practice. Repeat a round if you finish early. The study log counts a phrase as recalled after an unassisted correct answer on two different days.
+
+In the Lebanese word list, choose **Verb charts** to see four forms for each of 29 verbs selected from two study decks. The original decks are not included.
+
+## Speech and storage
+
+The browser records up to 15 seconds and sends the clip to the local FastAPI server. You can replay the clip before moving on. The app does not save recordings or transcripts to the database.
+
+[faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribes the clip. French answers are compared with the target phrase. For Lebanese, the app compares consonants because short vowels are often missing from transcripts. Short phrases and dialect words are easy to mishear. A match cannot tell you whether every sound was correct.
+
+Listen uses installed system voices. Lebanese playback approximates chat spelling and can sound different from a native speaker. If a local voice is missing, install a French or Arabic speech pack in system settings.
+
+Progress lives in **practice.sqlite3** next to main.py. Keep this file when updating. This is a single-user app. Keep the server on localhost. GitHub Pages alone cannot run the Python backend.
+
+## Tests
+
+Run `python -m unittest -v` from the project folder. The tests use a temporary database and do not download a speech model.
