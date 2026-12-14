@@ -1,0 +1,731 @@
+{
+  "lessons": [
+    {
+      "title": "Greetings & introductions",
+      "tips": {
+        "ar": "Use -ak with a man and -ik with a woman in these greetings. Read 7 as a deep breathy h.",
+        "fr": "Keep bon short and nasal. In vous, round your lips for ou and leave the s silent."
+      },
+      "phrases": [
+        {
+          "en": "Hello",
+          "latin": "Mar7aba",
+          "fr": "Bonjour"
+        },
+        {
+          "en": "How are you? (to a man)",
+          "latin": "Kifak",
+          "fr": "Comment ça va ?"
+        },
+        {
+          "en": "My name is Maya",
+          "latin": "Esme Maya",
+          "fr": "Je m’appelle Maya"
+        },
+        {
+          "en": "Nice to meet you",
+          "latin": "Tsharrafna",
+          "fr": "Enchanté"
+        }
+      ]
+    },
+    {
+      "title": "Sounds & spelling",
+      "tips": {
+        "ar": "2 is the catch in uh-oh. 3 is a voiced throat sound. 7 is airy. Double vowels last longer. Cover the word and type it from memory.",
+        "fr": "Say u with lips rounded and tongue forward. Ou sounds like oo. In eau, three letters make one o sound."
+      },
+      "phrases": [
+        {
+          "en": "Heart",
+          "latin": "2alb",
+          "fr": "Cœur"
+        },
+        {
+          "en": "Eye",
+          "latin": "3ayn",
+          "fr": "Œil"
+        },
+        {
+          "en": "Love",
+          "latin": "7obb",
+          "fr": "Amour"
+        },
+        {
+          "en": "Water",
+          "latin": "Mayy",
+          "fr": "Eau"
+        }
+      ]
+    },
+    {
+      "title": "Everyday courtesy",
+      "tips": {
+        "ar": "3 starts with voicing. Compare it with the soft breath in 7. Sh is one sound as in shoe.",
+        "fr": "Link vous to a following vowel with a z sound. Finish merci on a clear ee vowel."
+      },
+      "phrases": [
+        {
+          "en": "Thank you",
+          "latin": "Shukran",
+          "fr": "Merci"
+        },
+        {
+          "en": "Please (formal in French)",
+          "latin": "Law sama7t",
+          "fr": "S’il vous plaît"
+        },
+        {
+          "en": "You’re welcome",
+          "latin": "3afwan",
+          "fr": "De rien"
+        },
+        {
+          "en": "Excuse me",
+          "latin": "3an eznak",
+          "fr": "Excusez-moi"
+        }
+      ]
+    },
+    {
+      "title": "Family & friends",
+      "tips": {
+        "ar": "The ending -e or -i can mean my. Notice the kh in khayye, like ch in Scottish loch.",
+        "fr": "Use mon for masculine nouns and ma for feminine nouns. Before a vowel, use mon even with amie."
+      },
+      "phrases": [
+        {
+          "en": "My brother",
+          "latin": "Khayye",
+          "fr": "Mon frère"
+        },
+        {
+          "en": "My sister",
+          "latin": "Ekhte",
+          "fr": "Ma sœur"
+        },
+        {
+          "en": "My friend (female)",
+          "latin": "Rfi2te",
+          "fr": "Mon amie"
+        },
+        {
+          "en": "My family",
+          "latin": "3aylte",
+          "fr": "Ma famille"
+        }
+      ]
+    },
+    {
+      "title": "At the café",
+      "tips": {
+        "ar": "Use badde with a noun or a verb. In 2ahwe the initial 2 cuts the airflow briefly.",
+        "fr": "Je voudrais softens a request. In voudrais the final s is silent. Practice the rounded eu in peu."
+      },
+      "phrases": [
+        {
+          "en": "I’d like a coffee",
+          "latin": "Badde 2ahwe",
+          "fr": "Je voudrais un café"
+        },
+        {
+          "en": "Without sugar",
+          "latin": "Bala sekkar",
+          "fr": "Sans sucre"
+        },
+        {
+          "en": "A little milk",
+          "latin": "Shwayyet 7alib",
+          "fr": "Un peu de lait"
+        },
+        {
+          "en": "The bill, please",
+          "latin": "El 7seb law sama7t",
+          "fr": "L’addition s’il vous plaît"
+        }
+      ]
+    },
+    {
+      "title": "Getting around",
+      "tips": {
+        "ar": "Wen asks where. Oo sounds like oo in food.",
+        "fr": "Use à for a direction. In droite pronounce the t. In tout droit both final t sounds disappear."
+      },
+      "phrases": [
+        {
+          "en": "Where is the station?",
+          "latin": "Wen el ma7atta",
+          "fr": "Où est la gare ?"
+        },
+        {
+          "en": "To the right",
+          "latin": "3al yamin",
+          "fr": "À droite"
+        },
+        {
+          "en": "To the left",
+          "latin": "3al shmel",
+          "fr": "À gauche"
+        },
+        {
+          "en": "Straight ahead",
+          "latin": "3a tool",
+          "fr": "Tout droit"
+        }
+      ]
+    },
+    {
+      "title": "Daily routines",
+      "tips": {
+        "ar": "Listen for b- marking habitual actions. Compare bfi2 written bfi2 with fi2. Keep 2 short.",
+        "fr": "Je me marks an action affecting yourself. In je me lève, keep the è open."
+      },
+      "phrases": [
+        {
+          "en": "I wake up early",
+          "latin": "Bfi2 bakkir",
+          "fr": "Je me réveille tôt"
+        },
+        {
+          "en": "I work from home",
+          "latin": "Beshtoghel men el bet",
+          "fr": "Je travaille de chez moi"
+        },
+        {
+          "en": "I eat at noon",
+          "latin": "Bekol 3al dohor",
+          "fr": "Je mange à midi"
+        },
+        {
+          "en": "I sleep late",
+          "latin": "Bnem met2akhkhar",
+          "fr": "Je me couche tard"
+        }
+      ]
+    },
+    {
+      "title": "Making plans",
+      "tips": {
+        "ar": "Ra7 before a verb points to the future. Keep 7 audible before the next word.",
+        "fr": "Aller plus an infinitive gives a near future. In demain, let air resonate through the nose at the end."
+      },
+      "phrases": [
+        {
+          "en": "What are you doing tomorrow? (to a man)",
+          "latin": "Shu 3am ta3mol bokra",
+          "fr": "Tu fais quoi demain ?"
+        },
+        {
+          "en": "I’m going to go out",
+          "latin": "Ra7 etla3",
+          "fr": "Je vais sortir"
+        },
+        {
+          "en": "Let’s meet at six",
+          "latin": "Khallina netla2a 3al sette",
+          "fr": "On se retrouve à six heures"
+        },
+        {
+          "en": "See you tomorrow",
+          "latin": "La bokra",
+          "fr": "À demain"
+        }
+      ]
+    },
+    {
+      "title": "Talking about yesterday",
+      "tips": {
+        "ar": "Past verbs often end in -et for I. Keep the consonant cluster in re7et light.",
+        "fr": "Use avoir or être with a past participle. In je suis allé, link suis and allé with z."
+      },
+      "phrases": [
+        {
+          "en": "I went to the market",
+          "latin": "Re7et 3al sou2",
+          "fr": "Je suis allé au marché"
+        },
+        {
+          "en": "I saw my friend",
+          "latin": "Shefet rfi2e",
+          "fr": "J’ai vu mon ami"
+        },
+        {
+          "en": "We had lunch together",
+          "latin": "Tghaddayna sawa",
+          "fr": "On a déjeuné ensemble"
+        },
+        {
+          "en": "I got home late",
+          "latin": "Rje3et 3al bet met2akhkhar",
+          "fr": "Je suis rentré tard"
+        }
+      ]
+    },
+    {
+      "title": "Keeping up",
+      "tips": {
+        "ar": "Use ma before the verb to negate. Shway softens a request. Say the whole request in one breath.",
+        "fr": "In conversation ne often drops. Practice the full and shorter versions. Slow down on répéter."
+      },
+      "phrases": [
+        {
+          "en": "I didn’t understand",
+          "latin": "Ma fhemet",
+          "fr": "Je n’ai pas compris"
+        },
+        {
+          "en": "Can you repeat that? (to a man)",
+          "latin": "Fik t3id",
+          "fr": "Tu peux répéter ?"
+        },
+        {
+          "en": "A little slower",
+          "latin": "Abta2 shway",
+          "fr": "Un peu plus lentement"
+        },
+        {
+          "en": "What does that mean?",
+          "latin": "Shu ya3ne hayda",
+          "fr": "Ça veut dire quoi ?"
+        }
+      ]
+    },
+    {
+      "title": "Telling a story",
+      "tips": {
+        "ar": "Ken with 3am sets the background. Stress faj2a to signal a change.",
+        "fr": "Use the imperfect for background and the passé composé for an event. Stress the last syllable of each group."
+      },
+      "phrases": [
+        {
+          "en": "It was raining",
+          "latin": "Ken 3am tshatte",
+          "fr": "Il pleuvait"
+        },
+        {
+          "en": "Suddenly",
+          "latin": "Faj2a",
+          "fr": "Tout à coup"
+        },
+        {
+          "en": "The power went out",
+          "latin": "N2ata3et el kahraba",
+          "fr": "Le courant a été coupé"
+        },
+        {
+          "en": "Then we went out",
+          "latin": "Ba3den tle3na",
+          "fr": "Ensuite on est sortis"
+        }
+      ]
+    },
+    {
+      "title": "Sharing opinions",
+      "tips": {
+        "ar": "Use bi ra2ye to make space for another view. Keep the pause after it short.",
+        "fr": "In à mon avis, link mon to avis with n. Stress avis gently."
+      },
+      "phrases": [
+        {
+          "en": "In my opinion",
+          "latin": "Bi ra2ye",
+          "fr": "À mon avis"
+        },
+        {
+          "en": "I agree with you (to a man)",
+          "latin": "Ana ma3ak",
+          "fr": "Je suis d’accord avec toi"
+        },
+        {
+          "en": "It depends",
+          "latin": "7asab",
+          "fr": "Ça dépend"
+        },
+        {
+          "en": "I see things differently",
+          "latin": "Bshouf el ossa gheir",
+          "fr": "Je vois les choses autrement"
+        }
+      ]
+    },
+    {
+      "title": "Hypothetical choices",
+      "tips": {
+        "ar": "Law introduces an imagined situation. Pair it with kent and a verb to describe a possible outcome.",
+        "fr": "Pair si plus the imperfect with the conditional. Hear the same final vowel in avais and voyagerais."
+      },
+      "phrases": [
+        {
+          "en": "If I had time",
+          "latin": "Law 3ande wa2et",
+          "fr": "Si j’avais le temps"
+        },
+        {
+          "en": "I would travel more",
+          "latin": "Kent safart aktar",
+          "fr": "Je voyagerais davantage"
+        },
+        {
+          "en": "If I were in your place",
+          "latin": "Law ana ma7allak",
+          "fr": "Si j’étais à ta place"
+        },
+        {
+          "en": "I would wait a little",
+          "latin": "Kent natart shway",
+          "fr": "J’attendrais un peu"
+        }
+      ]
+    },
+    {
+      "title": "Polite disagreement",
+      "tips": {
+        "ar": "Use yimkin to soften an objection. Let your pitch fall slowly at the end.",
+        "fr": "Use a short pause before mais. In raison, keep the final vowel nasal."
+      },
+      "phrases": [
+        {
+          "en": "You may be right",
+          "latin": "Yimkin ma3ak 7a2",
+          "fr": "Tu as peut-être raison"
+        },
+        {
+          "en": "I see what you mean",
+          "latin": "Fhemet asdak",
+          "fr": "Je vois ce que tu veux dire"
+        },
+        {
+          "en": "But that’s not the point",
+          "latin": "Bas mesh hayde el fekra",
+          "fr": "Mais ce n’est pas la question"
+        },
+        {
+          "en": "Let’s think it over",
+          "latin": "Khallina nfakker fiya",
+          "fr": "Prenons le temps d’y réfléchir"
+        }
+      ]
+    },
+    {
+      "title": "Reading between the lines",
+      "tips": {
+        "ar": "Tone changes the meaning of eh akeed. Say it warmly, then skeptically, and compare.",
+        "fr": "Try each expression with sincere and skeptical intonation. Listen for the shift in pitch on sûr."
+      },
+      "phrases": [
+        {
+          "en": "Yes, of course",
+          "latin": "Eh akeed",
+          "fr": "Oui bien sûr"
+        },
+        {
+          "en": "If you say so",
+          "latin": "Eza enta hek bet2oul",
+          "fr": "Si tu le dis"
+        },
+        {
+          "en": "I have my doubts",
+          "latin": "3ande shkouk",
+          "fr": "J’ai des doutes"
+        },
+        {
+          "en": "We’ll see",
+          "latin": "Mnshouf",
+          "fr": "On verra"
+        }
+      ]
+    },
+    {
+      "title": "Conversational rhythm",
+      "tips": {
+        "ar": "Ya3ne helps hold the floor. Say it without pausing between ya and 3ne. Record a short retelling.",
+        "fr": "Use enfin to reformulate. Let the two syllables flow together. Practice these as bridges between thoughts."
+      },
+      "phrases": [
+        {
+          "en": "I mean",
+          "latin": "Ya3ne",
+          "fr": "Je veux dire"
+        },
+        {
+          "en": "Anyway",
+          "latin": "3a kel 7al",
+          "fr": "De toute façon"
+        },
+        {
+          "en": "By the way",
+          "latin": "3a sire",
+          "fr": "Au fait"
+        },
+        {
+          "en": "Long story short",
+          "latin": "Bel mokhtasar",
+          "fr": "Bref"
+        }
+      ]
+    },
+    {
+      "title": "Everyday idioms",
+      "tips": {
+        "ar": "Learn these as whole phrases. Use the first to reassure a friend and the last to ask for discretion.",
+        "fr": "Use these with friends. In laisse tomber, drop the final r sound and finish on é."
+      },
+      "phrases": [
+        {
+          "en": "Don’t worry (to a man)",
+          "latin": "Ma tekol hamm",
+          "fr": "Ne t’en fais pas"
+        },
+        {
+          "en": "Forget it",
+          "latin": "Nsa el ossa",
+          "fr": "Laisse tomber"
+        },
+        {
+          "en": "It’s worth it",
+          "latin": "Btestahel",
+          "fr": "Ça vaut le coup"
+        },
+        {
+          "en": "Between you and me",
+          "latin": "Bayne w baynak",
+          "fr": "Entre nous"
+        }
+      ]
+    },
+    {
+      "title": "Nuance & persuasion",
+      "tips": {
+        "ar": "Emphasize bass to narrow a claim. Give a one-minute argument and then argue the opposite side.",
+        "fr": "Use cela dit to concede a point. Practice shifting from casual ça to formal cela without breaking rhythm."
+      },
+      "phrases": [
+        {
+          "en": "That said",
+          "latin": "Ma3 hek",
+          "fr": "Cela dit"
+        },
+        {
+          "en": "It’s not that simple",
+          "latin": "Mesh hal2ad basita",
+          "fr": "Ce n’est pas si simple"
+        },
+        {
+          "en": "That’s exactly the point",
+          "latin": "Hayde hiyye el fekra",
+          "fr": "C’est justement ça"
+        },
+        {
+          "en": "Let’s leave it there",
+          "latin": "Khallina nwa22ef hon",
+          "fr": "Restons-en là"
+        }
+      ]
+    }
+  ],
+  "verbs": [
+    [
+      "eat",
+      "akal",
+      "byekol",
+      "bekol",
+      "akalet"
+    ],
+    [
+      "drink",
+      "shereb",
+      "byeshrab",
+      "beshrab",
+      "shrebet"
+    ],
+    [
+      "write",
+      "katab",
+      "byektob",
+      "bektob",
+      "katabet"
+    ],
+    [
+      "open",
+      "fata7",
+      "byefta7",
+      "befta7",
+      "fata7et"
+    ],
+    [
+      "go",
+      "raa7",
+      "byerou7",
+      "brou7",
+      "re7et"
+    ],
+    [
+      "see",
+      "shaaf",
+      "byshouf",
+      "bshouf",
+      "shefet"
+    ],
+    [
+      "say",
+      "2aal",
+      "by2oul",
+      "b2oul",
+      "2elet"
+    ],
+    [
+      "do",
+      "3emel",
+      "bya3mol",
+      "ba3mol",
+      "3melet"
+    ],
+    [
+      "know",
+      "3eref",
+      "bya3ref",
+      "ba3ref",
+      "3refet"
+    ],
+    [
+      "hear",
+      "seme3",
+      "byesma3",
+      "besma3",
+      "sme3et"
+    ],
+    [
+      "speak",
+      "7eke",
+      "bye7ke",
+      "be7ke",
+      "7keet"
+    ],
+    [
+      "sleep",
+      "neem",
+      "byneem",
+      "bneem",
+      "nemet"
+    ],
+    [
+      "become",
+      "saar",
+      "bysiir",
+      "bsiir",
+      "seret"
+    ],
+    [
+      "order",
+      "talab",
+      "byotlob",
+      "botlob",
+      "talabet"
+    ],
+    [
+      "play",
+      "le3eb",
+      "byel3ab",
+      "bel3ab",
+      "l3ebet"
+    ],
+    [
+      "understand",
+      "fehem",
+      "byefham",
+      "befham",
+      "fhemet"
+    ],
+    [
+      "return",
+      "reje3",
+      "byerja3",
+      "berja3",
+      "rje3et"
+    ],
+    [
+      "arrive",
+      "wesel",
+      "byousal",
+      "bousal",
+      "wselet"
+    ],
+    [
+      "study",
+      "daras",
+      "byedros",
+      "bedros",
+      "daraset"
+    ],
+    [
+      "cook",
+      "tabakh",
+      "byotbokh",
+      "botbokh",
+      "tabakhet"
+    ],
+    [
+      "pay",
+      "dafa3",
+      "byedfa3",
+      "bedfa3",
+      "dafa3et"
+    ],
+    [
+      "run",
+      "rakad",
+      "byerkod",
+      "berkod",
+      "rakadet"
+    ],
+    [
+      "ask",
+      "sa2al",
+      "byes2al",
+      "bes2al",
+      "sa2alet"
+    ],
+    [
+      "laugh",
+      "de7ek",
+      "byed7ak",
+      "bed7ak",
+      "d7eket"
+    ],
+    [
+      "dance",
+      "ra2as",
+      "byor2os",
+      "bor2os",
+      "ra2aset"
+    ],
+    [
+      "take",
+      "akhad",
+      "byekhod",
+      "bekhod",
+      "akhadet"
+    ],
+    [
+      "leave",
+      "tarak",
+      "byetrok",
+      "betrok",
+      "taraket"
+    ],
+    [
+      "plant",
+      "zara3",
+      "byezra3",
+      "bezra3",
+      "zara3et"
+    ],
+    [
+      "cross",
+      "2ata3",
+      "bye2ta3",
+      "be2ta3",
+      "2ata3et"
+    ]
+  ]
+}
