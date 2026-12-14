@@ -1,3 +1,4 @@
+const onPages = document.documentElement.dataset.host === 'pages';
 const $ = selector => document.querySelector(selector);
 const main = $('main');
 const language = $('#language');
@@ -30,6 +31,14 @@ async function request(url, options) {
 function save() {
   const url = '/api/progress/' + lang;
   const body = JSON.stringify(progress);
+  if (onPages) {
+    try {
+      localStorage.setItem('lebo-progress-' + lang, body);
+    } catch {
+      $('#status').textContent = 'Storage unavailable. Progress will reset when you leave.';
+    }
+    return;
+  }
   pendingSave = pendingSave.then(() => request(url, {
     method: 'PUT', headers: {'Content-Type': 'application/json'}, body, keepalive: true
   })).then(() => $('#status').textContent = '')
@@ -52,7 +61,11 @@ async function switchLanguage() {
   try {
     await pendingSave;
     lang = language.value;
-    progress = await request('/api/progress/' + lang);
+    progress = onPages
+      ? JSON.parse(localStorage.getItem('lebo-progress-' + lang)) || {
+          current: 0, steps: {}, completed: [], saved: [], recall: {}, daily: {}, seconds: {}
+        }
+      : await request('/api/progress/' + lang);
     localStorage.setItem('lebo-language', lang);
     render();
   } catch (error) {
@@ -100,6 +113,7 @@ function notebook() {
       <p>${count} of ${lessons.length} lessons complete
       <progress value="${count}" max="${lessons.length}"></progress></p>
       ${recalled} of ${phrases.length} phrases recalled on two separate days
+      ${onPages ? '<p>Progress is saved in this browser.</p>' : ''}
     </aside></div>
     <section><h2>Contents</h2>${list}</section>`;
 }
@@ -376,7 +390,9 @@ async function record() {
       data.append('audio', clip, 'practice');
       result.textContent = 'Checking speech locally. The first run downloads Whisper…';
       try {
-        const reply = await request(url, {method: 'POST', body: data});
+        const reply = onPages
+          ? await checkRecording(clip, lang, session.id)
+          : await request(url, {method: 'POST', body: data});
         if (!button.isConnected) return;
         if (reply.match) accept(reply.message);
         else {
@@ -399,12 +415,12 @@ async function record() {
   } catch {
     stream?.getTracks().forEach(track => track.stop());
     button.disabled = false;
-    result.textContent = 'Check microphone permission and open the app on localhost.';
+    result.textContent = 'Allow microphone access in your browser and try again.';
   }
 }
 
 async function init() {
-  ({lessons, verbs} = await request('/api/course'));
+  ({lessons, verbs} = await request(onPages ? './lessons.json' : '/api/course'));
   phrases = lessons.flatMap(lesson => lesson.phrases);
   language.value = localStorage.getItem('lebo-language') || 'ar';
   language.onchange = switchLanguage;
@@ -413,6 +429,7 @@ async function init() {
     link.onclick = () => { if (link.hash === location.hash) render(); };
   });
   window.addEventListener('pagehide', leave);
+  window.addEventListener('pageshow', event => { if (event.persisted) render(); });
   window.speechSynthesis?.getVoices();
   await switchLanguage();
 }
@@ -440,4 +457,59 @@ function voiceInput(text) {
     const parts = word.match(/sh|kh|gh|th|dh|aa|ee|ii|oo|ou|./g) || [];
     return initial + parts.map(part => sounds[part] || part).join('');
   }).join(' ');
+}
+
+let transcriber;
+
+async function loadWhisper() {
+  const { pipeline, env } = await import(
+    'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.6/dist/transformers.min.js'
+  );
+  env.allowLocalModels = false;
+  env.backends.onnx.wasm.numThreads = 1;
+  return pipeline('automatic-speech-recognition', 'onnx-community/whisper-tiny', {
+    device: 'wasm', dtype: 'q8'
+  });
+}
+
+function consonants(text) {
+  const mapping = {
+    ب:'b', ت:'t', ث:'th', ج:'j', ح:'7', خ:'kh', د:'d', ذ:'dh', ر:'r', ز:'z',
+    س:'s', ش:'sh', ص:'s', ض:'d', ط:'t', ظ:'z', ع:'3', غ:'gh', ف:'f', ق:'2',
+    ك:'k', ل:'l', م:'m', ن:'n', ه:'h', ء:'2', أ:'2', إ:'2', ؤ:'2', ئ:'2'
+  };
+  return [...text.toLowerCase()].map(c => mapping[c] || c).join('')
+    .replace(/[^a-z237]|[aeiouyw]/g, '').replace(/(.)\1+/g, '$1').replace(/^2/, '');
+}
+
+// Recordings stay in memory. Whisper expects mono audio at 16 kHz.
+async function checkRecording(clip, code, id) {
+  const context = new OfflineAudioContext(1, 1, 16000);
+  const decoded = await context.decodeAudioData(await clip.arrayBuffer());
+  const samples = decoded.getChannelData(0);
+  if (samples.length < 4000 || !samples.some(x => Math.abs(x) > 0.01)) {
+    return {match: false, message: 'No clear speech detected. Move closer and try again.'};
+  }
+  let text;
+  try {
+    transcriber ??= loadWhisper();
+    const recognize = await transcriber;
+    const result = await recognize(samples, {
+      language: code === 'ar' ? 'arabic' : 'french', task: 'transcribe'
+    });
+    text = result.text.trim();
+  } catch {
+    transcriber = null;
+    throw Error('Whisper could not load or run. Check your connection or replay the clip for self-review.');
+  }
+  const target = phrases[id];
+  const tip = lessons[Math.floor(id / 4)].tips[code];
+  if (code === 'fr') {
+    const match = clean(text) === clean(target.fr);
+    return {match, message: match ? 'Phrase recognized.' : 'Heard “' + text + '”. ' + tip};
+  }
+  const expected = consonants(target.latin);
+  const match = expected.length >= 2 && expected === consonants(text);
+  return {match, message: match ? 'The consonants matched. Replay your vowels and rhythm.'
+    : 'Try “' + target.latin + '” again. ' + tip + ' Whisper can miss dialect words.'};
 }
