@@ -2,7 +2,15 @@
 
 A small study notebook for Lebanese Arabic and French. The Lebanese course uses the spelling people use in texts, so you can type **Mar7aba** or **Kifak** with an English keyboard.
 
-## Run it on Windows
+## GitHub Pages
+
+[Open lebo](https://ntaiymcs.github.io/lebo/) in a current desktop browser. No Python installation is needed. The first speaking exercise downloads Transformers.js and multilingual Whisper Tiny. The browser processes recordings on your device. You can also listen to your clip and continue with self-review.
+
+Each browser keeps its own progress for each language. Clearing site data clears that progress. The optional Python version below keeps a separate SQLite notebook.
+
+To preview the Pages version locally, run `python -m http.server 8080 --bind 127.0.0.1` in the project folder and open [the preview](http://127.0.0.1:8080/). The root index loads the static version. FastAPI serves static/index.html instead.
+
+## Optional Python version on Windows
 
 1. Install Python 3.12 with the Windows launcher.
 2. Download and extract this repository, or clone it.
@@ -27,13 +35,13 @@ In the Lebanese word list, choose **Verb charts** to see four forms for each of 
 
 ## Speech and storage
 
-The browser records up to 15 seconds and sends the clip to the local FastAPI server. You can replay the clip before moving on. The app does not save recordings or transcripts to the database.
+In the Python version, the browser records up to 15 seconds and sends the clip to the local FastAPI server. You can replay the clip before moving on. The app does not save recordings or transcripts to the database.
 
 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) transcribes the clip. French answers are compared with the target phrase. For Lebanese, the app compares consonants because short vowels are often missing from transcripts. Short phrases and dialect words are easy to mishear. A match cannot tell you whether every sound was correct.
 
 Listen uses installed system voices. Lebanese playback approximates chat spelling and can sound different from a native speaker. If a local voice is missing, install a French or Arabic speech pack in system settings.
 
-Progress lives in **practice.sqlite3** next to main.py. Keep this file when updating. This is a single-user app. Keep the server on localhost. GitHub Pages alone cannot run the Python backend.
+For the Python version, progress lives in **practice.sqlite3** next to main.py. Keep this file when updating. This is a single-user app. Keep the server on localhost. GitHub Pages alone cannot run the Python backend.
 
 ## Tests
 
