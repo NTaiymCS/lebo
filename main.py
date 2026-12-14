@@ -2,6 +2,8 @@ import io
 import json
 import re
 import sqlite3
+
+from sounds import similar
 from contextlib import closing
 from functools import lru_cache
 from pathlib import Path
@@ -90,9 +92,11 @@ def normalize(text):
 
 def feedback(language, index, transcript):
     phrase = phrases[index]
-    target = phrase["fr" if language == "fr" else "speech"]
+    target = phrase["fr" if language == "fr" else "latin"]
     if not normalize(transcript):
         return {"match": False, "message": "No clear speech detected. Move closer and try again."}
+    if language == "ar" and similar(target, transcript):
+        return {"match": True, "message": "The consonants lined up. Replay your vowels and rhythm."}
     if normalize(target) == normalize(transcript):
         return {"match": True, "message": "Whisper recognized the phrase."}
 
