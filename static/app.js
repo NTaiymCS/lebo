@@ -85,37 +85,100 @@ function week() {
     const date = new Date();
     date.setDate(date.getDate() - i);
     const seconds = progress.daily[dateKey(date)] || 0;
-    const height = Math.min(60, 2 + seconds / 30);
-    bars += `<div title="${clock(seconds)}"><i style="height:${height}px"></i>
-      ${date.toLocaleDateString('en', {weekday: 'short'})}</div>`;
+    const day = date.toLocaleDateString('en', {weekday: 'short'});
+    const value = Math.min(100, seconds / 18);
+    bars += `<div class="${i ? '' : 'today'}" title="${day} · ${clock(seconds)}">
+      <i><b style="height:${value}%"></b></i>${day}</div>`;
   }
   return bars;
+}
+
+// A small arched window onto the city for each notebook.
+function cityWindow() {
+  const sea = Array.from({length:24}, (_, i) => {
+    const x = 12 + (i * 77 % 194);
+    return `<path d="M${x} ${203 + i * 3}h${i%4*8 + 9}"/>`;
+  }).join('');
+  const beirut = `<path fill="#4a2e27" d="M33 214l6-18 10-9 6-30 13-17 18-9 24 6 5 6 15 2 8 14 9 4 3 26 9 15-7 11-24-1-13-8-4-20-11-10-10-2-10 5-5 17 1 17-22 6z"/>
+    <path fill="#231815" d="M32 214l8-18 13-3 8-16 16-13 16 4 16 7 13 24 8 11-13-3-7-21-11-9-10-2-10 5-4 15 2 18-23 7z"/>
+    <path fill="#4a2e27" d="M168 212l2-25 7-6 5-21 9-4 7 9 1 18 7 5 5 23-14 5z"/>
+    <path fill="none" stroke="#a5bcd6" opacity=".65" d="M66 147l17-10 24 6m-50 37 9-17 19-8m15 7 18 10 12 24m-13-48 13 9 8 21m46-14-5 26m12-16 5 33"/>
+    <path fill="#f5efc6" d="M104 221l23 1-1-33zM129 201v21h13z"/>
+    <path d="M100 225h48l-7 6h-34z" fill="#4d0e12"/>`;
+  const paris = `<path fill="#231815" fill-rule="evenodd" d="M118 57h4l3 41q5 61 43 104h-17q-31-49-62 0H72q38-43 43-104zm2 58-11 43h22z"/>
+    <path stroke="#231815" stroke-width="5" d="M95 158h50m-61 23h72m-47-76h22m-16-35h10"/>
+    <path fill="#4a2e27" d="M0 211h240v29h-16q-19-32-46 0h-13q-23-32-47 0h-12q-22-32-45 0H48q-23-32-46 0H0z"/>
+    <path stroke="#231815" stroke-width="2" d="M0 205h240m-190 0v-25m136 25v-25"/>
+    <path fill="#231815" d="M45 178h10l-3 11h-4zm136 0h10l-3 11h-4z"/>`;
+  return `<svg class="window" viewBox="0 0 240 290" aria-hidden="true">
+    <defs><clipPath id="arch"><path d="M10 277V123a110 110 0 0 1 220 0v154z"/></clipPath></defs>
+    <path fill="none" stroke="#f5efc6" d="M4 283V123a116 116 0 0 1 232 0v160z"/>
+    <g clip-path="url(#arch)">
+      <path fill="#a5bcd6" d="M0 0h240v290H0z"/>
+      <circle fill="#f5efc6" cx="74" cy="103" r="35"/>
+      <path fill="none" stroke="#4d0e12" stroke-width="1.8" d="M145 85q9-3 13 4 1-10 12-12m-10 27q7-3 10 2 1-6 9-7M92 71q6-1 8 4 1-7 8-7"/>
+      <path fill="#f5efc6" d="M0 179L50 155l34 10 86-44 48 11 24-8v157H0z"/>
+      <path fill="#a5bcd6" d="M0 161l75 22 52-9 50-30 29-4 35 13v127H0z"/>
+      <path fill="#4d0e12" opacity=".6" d="M0 178l30-5 60 23 78-20 16-7 43-8 20-15v58H0z"/>
+      <path fill="#a5bcd6" d="M0 199h240v90H0z"/>
+      <g stroke="#f5efc6" stroke-width="1.5">${sea}</g>
+      ${lang === 'ar' ? beirut : paris}
+      <path fill="#231815" d="M0 221q36 1 53 36l38 20h50l43-15 20-19 48-6v52H0z"/>
+      <g stroke="#231815" fill="none" stroke-width="4">
+        <path d="M3 277q17-59 56-35M7 267q2-61 22-77m158 92q24-46 60-60"/>
+        <path stroke-width="9" stroke-linecap="round" d="M21 226l-9-21m11 11 17-14m-22 37 23-17m-9 23 18 10m153 3 5-25m7 13 19-6"/>
+      </g>
+    </g></svg>`;
 }
 
 function notebook() {
   const current = progress.current;
   const count = progress.completed.length;
   const recalled = Object.values(progress.recall).filter(days => days.length >= 2).length;
-  const list = chapters.map(([name,...ids]) =>
-    '<section><small>' + name + '</small>' + ids.map(lessonLink).join('') + '</section>').join('');
+  const date = new Date().toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric'});
+  const list = chapters.map(([name,...ids], i) => {
+    const done = ids.filter(id => progress.completed.includes(id)).length;
+    return `<details ${ids.includes(current) ? 'open' : ''}><summary>
+      <span class="chapterNo">0${i+1}</span>${name}<span>${done} / ${ids.length}</span></summary>
+      ${ids.map(lessonLink).join('')}</details>`;
+  }).join('');
   const chapter = chapters.find(group => group.includes(current))[0];
-
-  main.innerHTML = `<div class="layout">
-    <div><small>Lesson ${order.indexOf(current) + 1} / ${lessons.length} &nbsp; · &nbsp; ${chapter}</small>
-      <h1>${lessons[current].title}</h1>
-      <p>New here? <a href="#basics">Learn sounds and build your first sentence.</a></p><p>Aim for 15 minutes of guided study and 15 minutes of active practice.</p>
+  const minutes = Math.floor((progress.daily[dateKey()] || 0) / 60);
+  const links = [
+    ['basics','First words','Sounds & sentences','M12 8Q8 4 2 6v14q6-2 10 1 4-3 10-1V6q-6-2-10 2v13'],
+    ['practice','Practice','Flashcards & speaking','M8 6a4 4 0 018 0v5a4 4 0 01-8 0zM5 10v1a7 7 0 0014 0v-1M12 18v4M8 22h8'],
+    ['verbs','Conjugation','29 verbs & drills','M3 4h18v16H3zM3 9h18M3 14h18M10 4v16'],
+    ['workbook','Workbook','Write & print','M4 20l1-5L17 3l4 4-12 12zM14 6l4 4M13 21h9']
+  ];
+  main.innerHTML = `<div class="notebook">
+    <div class="welcome"><h1>${lang === 'ar' ? 'Mar7aba' : 'Bonjour'}<em>!</em></h1><span>${date}</span></div>
+    <div class="dashboard"><div class="cover">
+      <div class="coverCopy"><small>Lesson ${String(order.indexOf(current)+1).padStart(2,'0')} &nbsp; / &nbsp; ${chapter}</small>
+      <h2>${lessons[current].title}</h2>
+      <p>15 min study &nbsp; · &nbsp; 15 min practice</p>
       <button class="primary" onclick="start(${current})">
-        ${progress.steps[current] ? 'Pick up where I left off' : 'Open lesson'} →</button>
-    </div>
-    <aside><small>Study log</small>
-      <h2>${clock(progress.daily[dateKey()])} today</h2>
-      <div class="log">${week()}</div>
-      <p>${count} of ${lessons.length} lessons complete
-      <progress value="${count}" max="${lessons.length}"></progress></p>
-      ${recalled} of ${phrases.length} phrases recalled on two separate days
-      ${onPages ? '<p>Progress is saved in this browser.</p>' : ''}
-    </aside></div>
-    <section><h2>Contents</h2><p>Start at the top or jump to <a href="#queer">Queer conversations</a> or <a href="#zodiac">The zodiac</a>.</p>${list}</section>`;
+        ${progress.steps[current] ? 'Resume lesson' : progress.completed.includes(current) ? 'Review lesson' : 'Start lesson'} <span>→</span></button></div>
+      ${cityWindow()}</div>
+      <div class="journal"><div class="spread"><h2>Study log</h2><small>7 days</small></div>
+        <p><b>${minutes} min</b> today</p>
+        <div class="log">${week()}</div>
+        <div class="spread"><span>Lessons completed</span><b>${count} / ${lessons.length}</b></div>
+        <progress aria-label="Course progress" value="${count}" max="${lessons.length}"></progress>
+        <div class="spread"><span>Phrases recalled twice</span><b>${recalled} / ${phrases.length}</b></div>
+      </div></div>
+    <div class="shortcuts">${links.map(([href,name,description,path]) => `<a href="#${href}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>
+      <span>${name}<small>${description}</small></span></a>`).join('')}</div>
+    <section class="contents"><div class="spread"><h2>Course outline</h2>
+      <button id="fold" onclick="foldChapters()">Expand all +</button></div>${list}</section>
+    <footer>Recall counts correct answers on two different days. ${onPages ? 'Progress is saved in this browser.' : 'Progress is saved locally.'}</footer></div>`;
+}
+
+function foldChapters() {
+  const chapters = Array.from(document.querySelectorAll('.contents details'));
+  const expand = chapters.some(chapter => !chapter.open);
+  chapters.forEach(chapter => chapter.open = expand);
+  $('#fold').textContent = expand ? 'Collapse all −' : 'Expand all +';
 }
 
 function practice() {

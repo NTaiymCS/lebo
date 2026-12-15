@@ -19,11 +19,6 @@ const signs = [
   ['Aquarius', 'el dalw', 'Verseau'], ['Pisces', 'el 7out', 'Poissons']
 ];
 
-const persons = {
-  ar: ['ana', 'enta', 'ente', 'howwe', 'hiyye', 'ne7na', 'ento', 'henne'],
-  fr: ['je', 'tu', 'il / elle / on', 'nous', 'vous', 'ils / elles']
-};
-
 // Lebanese rows contain habitual, past and bare forms. Ra7 takes the bare form.
 // French rows contain infinitive, present and past participle.
 const patterns = [
@@ -58,20 +53,61 @@ const patterns = [
   ['understand', 'befham btefham btefhame byefham btefham mnefham btefhamo byefhamo',
     'fhemet fhemet fhemte fehem fehmet fhemna fhemto fehmo',
     'efham tefham tefhame yefham tefham nefham tefhamo yefhamo',
-    'comprendre', 'comprends comprends comprend comprenons comprenez comprennent', 'compris']
+    'comprendre', 'comprends comprends comprend comprenons comprenez comprennent', 'compris'],
+  ["open", "befta7 btefta7 btefta7e byefta7 btefta7 mnefta7 btefta7o byefta7o", "fata7et fata7et fata7te fata7 fata7et fata7na fata7to fata7o", "efta7 tefta7 tefta7e yefta7 tefta7 nefta7 tefta7o yefta7o", "ouvrir", "ouvre ouvres ouvre ouvrons ouvrez ouvrent", "ouvert"],
+  ["go", "brou7 btrou7 btrou7e byerou7 btrou7 mnrou7 btrou7o byerou7o", "re7et re7et re7te raa7 ra7et re7na re7to ra7o", "rou7 trou7 trou7e yerou7 trou7 nrou7 trou7o yerou7o", "aller", "vais vas va allons allez vont", "allé"],
+  ["say", "b2oul bt2oul bt2oule by2oul bt2oul mn2oul bt2oulo by2oulo", "2elet 2elet 2elte 2aal 2alet 2elna 2elto 2alo", "2oul t2oul t2oule y2oul t2oul n2oul t2oulo y2oulo", "dire", "dis dis dit disons dites disent", "dit"],
+  ["know", "ba3ref bta3ref bta3rfe bya3ref bta3ref mna3ref bta3rfo bya3rfo", "3refet 3refet 3refte 3eref 3erfet 3refna 3refto 3erfo", "e3ref ta3ref ta3rfe ya3ref ta3ref na3ref ta3rfo ya3rfo", "savoir", "sais sais sait savons savez savent", "su"],
+  ["hear", "besma3 btesma3 btesma3e byesma3 btesma3 mnesma3 btesma3o byesma3o", "sme3et sme3et sme3te seme3 sem3et sme3na sme3to sem3o", "esma3 tesma3 tesma3e yesma3 tesma3 nesma3 tesma3o yesma3o", "entendre", "entends entends entend entendons entendez entendent", "entendu"],
+  ["sleep", "bnem btnem btneme byneem btnem mnnem btnemo bynemo", "nemet nemet nemte neem nemet nemna nemto nemo", "nem tnem tneme ynem tnem nnem tnemo ynemo", "dormir", "dors dors dort dormons dormez dorment", "dormi"],
+  ["become", "bsiir btsiir btsiire bysiir btsiir mnsiir btsiiro bysiiro", "seret seret serte saar saret serna serto saro", "siir tsiir tsiire ysiir tsiir nsiir tsiiro ysiiro", "devenir", "deviens deviens devient devenons devenez deviennent", "devenu"],
+  ["order", "botlob btotlob btotlbe byotlob btotlob mnotlob btotlbo byotlbo", "talabet talabet talabte talab talabet talabna talabto talabo", "otlob totlob totlbe yotlob totlob notlob totlbo yotlbo", "commander", "commande commandes commande commandons commandez commandent", "commandé"],
+  ["play", "bel3ab btel3ab btel3abe byel3ab btel3ab mnel3ab btel3abo byel3abo", "l3ebet l3ebet l3ebte le3eb le3bet l3ebna l3ebto le3bo", "el3ab tel3ab tel3abe yel3ab tel3ab nel3ab tel3abo yel3abo", "jouer", "joue joues joue jouons jouez jouent", "joué"],
+  ["return", "berja3 bterja3 bterja3e byerja3 bterja3 mnerja3 bterja3o byerja3o", "rje3et rje3et rje3te reje3 rej3et rje3na rje3to rej3o", "erja3 terja3 terja3e yerja3 terja3 nerja3 terja3o yerja3o", "revenir", "reviens reviens revient revenons revenez reviennent", "revenu"],
+  ["arrive", "bousal btousal btousale byousal btousal mnousal btousalo byousalo", "wselet wselet wselte wesel weslet wselna wselto weslo", "ousal tousal tousale yousal tousal nousal tousalo yousalo", "arriver", "arrive arrives arrive arrivons arrivez arrivent", "arrivé"],
+  ["cook", "botbokh btotbokh btotbkhe byotbokh btotbokh mnotbokh btotbkho byotbkho", "tabakhet tabakhet tabakhte tabakh tabakhet tabakhna tabakhto tabakho", "otbokh totbokh totbkhe yotbokh totbokh notbokh totbkho yotbkho", "cuisiner", "cuisine cuisines cuisine cuisinons cuisinez cuisinent", "cuisiné"],
+  ["pay", "bedfa3 btedfa3 btedfa3e byedfa3 btedfa3 mnedfa3 btedfa3o byedfa3o", "dafa3et dafa3et dafa3te dafa3 dafa3et dafa3na dafa3to dafa3o", "edfa3 tedfa3 tedfa3e yedfa3 tedfa3 nedfa3 tedfa3o yedfa3o", "payer", "paie paies paie payons payez paient", "payé"],
+  ["run", "berkod bterkod bterkde byerkod bterkod mnerkod bterkdo byerkdo", "rakadet rakadet rakadte rakad rakadet rakadna rakadto rakado", "erkod terkod terkde yerkod terkod nerkod terkdo yerkdo", "courir", "cours cours court courons courez courent", "couru"],
+  ["ask", "bes2al btes2al btes2ale byes2al btes2al mnes2al btes2alo byes2alo", "sa2alet sa2alet sa2alte sa2al sa2alet sa2alna sa2alto sa2alo", "es2al tes2al tes2ale yes2al tes2al nes2al tes2alo yes2alo", "demander", "demande demandes demande demandons demandez demandent", "demandé"],
+  ["laugh", "bed7ak bted7ak bted7ake byed7ak bted7ak mned7ak bted7ako byed7ako", "d7eket d7eket d7ekte de7ek de7ket d7ekna d7ekto de7ko", "ed7ak ted7ak ted7ake yed7ak ted7ak ned7ak ted7ako yed7ako", "rire", "ris ris rit rions riez rient", "ri"],
+  ["dance", "bor2os btor2os btor2se byor2os btor2os mnor2os btor2so byor2so", "ra2aset ra2aset ra2aste ra2as ra2aset ra2asna ra2asto ra2aso", "or2os tor2os tor2se yor2os tor2os nor2os tor2so yor2so", "danser", "danse danses danse dansons dansez dansent", "dansé"],
+  ["take", "bekhod btekhod btekhde byekhod btekhod mnekhod btekhdo byekhdo", "akhadet akhadet akhadte akhad akhadet akhadna akhadto akhado", "ekhod tekhod tekhde yekhod tekhod nekhod tekhdo yekhdo", "prendre", "prends prends prend prenons prenez prennent", "pris"],
+  ["leave", "betrok btetrok btetrke byetrok btetrok mnetrok btetrko byetrko", "taraket taraket tarakte tarak taraket tarakna tarakto tarako", "etrok tetrok tetrke yetrok tetrok netrok tetrko yetrko", "quitter", "quitte quittes quitte quittons quittez quittent", "quitté"],
+  ["plant", "bezra3 btezra3 btezra3e byezra3 btezra3 mnezra3 btezra3o byezra3o", "zara3et zara3et zara3te zara3 zara3et zara3na zara3to zara3o", "ezra3 tezra3 tezra3e yezra3 tezra3 nezra3 tezra3o yezra3o", "planter", "plante plantes plante plantons plantez plantent", "planté"],
+  ["cross", "be2ta3 bte2ta3 bte2ta3e bye2ta3 bte2ta3 mne2ta3 bte2ta3o bye2ta3o", "2ata3et 2ata3et 2ata3te 2ata3 2ata3et 2ata3na 2ata3to 2ata3o", "e2ta3 te2ta3 te2ta3e ye2ta3 te2ta3 ne2ta3 te2ta3o ye2ta3o", "traverser", "traverse traverses traverse traversons traversez traversent", "traversé"]
 ];
-const tenses = ['Present', 'Past', 'Near future'];
-function forms(index, code = lang) {
-  const [, present, past, bare, infinitive, french, participle] = patterns[index];
-  return persons[code].map((person, i) => {
-    if (code === 'ar') {
-      return [person, present.split(' ')[i], past.split(' ')[i], 'ra7 ' + bare.split(' ')[i]];
-    }
-    const avoir = ['ai','as','a','avons','avez','ont'][i];
-    const aller = ['vais','vas','va','allons','allez','vont'][i];
-    return [person, french.split(' ')[i], avoir + ' ' + participle, aller + ' ' + infinitive];
-  });
-}
+
+const usage = {
+  speak: ["e7ke e7ke e7ko", "fransewe", "français", "speak French"],
+  eat: ["kol kle klo", "teffe7a", "une pomme", "eat an apple"],
+  drink: ["eshrab eshrabe eshrabo", "mayy", "de l’eau", "drink water"],
+  write: ["ektob ektbe ektbo", "rasele", "une lettre", "write a letter"],
+  do: ["e3mol e3mle e3mlo", "el wajab", "mes devoirs", "do my homework"],
+  see: ["shouf shoufe shoufo", "el ba7er", "la mer", "see the sea"],
+  study: ["edros edrse edrso", "bel bet", "à la maison", "study at home"],
+  understand: ["efham efhame efhamo", "el sou2al", "la question", "understand the question"],
+  open: ["efta7 efta7e efta7o", "el beb", "la porte", "open the door"],
+  go: ["rou7 rou7e rou7o", "3al sou2", "au marché", "go to the market"],
+  say: ["2oul 2oule 2oulo", "mar7aba", "bonjour", "say hello"],
+  know: ["e3ref e3rfe e3rfo", "el jawab", "la réponse", "know the answer"],
+  hear: ["esma3 esma3e esma3o", "sot", "un bruit", "hear a noise"],
+  sleep: ["nem neme nemo", "mni7", "bien", "sleep well"],
+  become: ["siir siire siiro", "a2wa", "plus fort", "become stronger"],
+  order: ["otlob otlbe otlbo", "2ahwe", "un café", "order a coffee"],
+  play: ["el3ab el3abe el3abo", "tennis", "au tennis", "play tennis"],
+  return: ["erja3 erja3e erja3o", "3al bet", "à la maison", "return home"],
+  arrive: ["ousal ousale ousalo", "bakkir", "tôt", "arrive early"],
+  cook: ["otbokh otbkhe otbkho", "bel bet", "à la maison", "cook at home"],
+  pay: ["edfa3 edfa3e edfa3o", "el 7seb", "l’addition", "pay the bill"],
+  run: ["erkod erkde erkdo", "kel yom", "tous les jours", "run every day"],
+  ask: ["es2al es2ale es2alo", "3an el se3a", "l’heure", "ask the time"],
+  laugh: ["ed7ak ed7ake ed7ako", "ktir", "beaucoup", "laugh a lot"],
+  dance: ["or2os or2se or2so", "ma3 rfe2ate", "avec mes amis", "dance with my friends"],
+  take: ["khod khde khdo", "el bus", "le bus", "take the bus"],
+  leave: ["etrok etrke etrko", "el bet", "la maison", "leave the house"],
+  plant: ["ezra3 ezra3e ezra3o", "shajra", "un arbre", "plant a tree"],
+  cross: ["e2ta3 e2ta3e e2ta3o", "el tari2", "la rue", "cross the street"]
+};
 
 function table(headers, rows) {
   const cells = (row, tag) => row.map(v => '<' + tag + '>' + v + '</' + tag + '>').join('');
@@ -80,23 +116,198 @@ function table(headers, rows) {
     '</tbody></table></div>';
 }
 
-function conjugate() {
-  main.innerHTML = `<small>${labels[lang]} · Grammar</small><h1>Conjugation</h1>
-    <p>${lang === 'ar'
-      ? 'Read each row across. The first sound often tells you who is speaking. Ana be7ke means I speak. Drop ana once the subject is clear. For the future use ra7 e7ke, without the habitual b-. These are common spoken forms. Vowels vary by family and region.'
-      : 'Read each row across. For these verbs, form the passé composé with avoir and a past participle. For the near future, use aller and the infinitive. Je becomes j’ before a vowel, as in j’ai parlé and j’écris. Iel uses the same verb form as il or elle.'}</p>
-    <div class="row"><select id="verb" aria-label="Verb" onchange="verbChart()">
-    ${patterns.map(([en, , , , fr], i) => `<option value="${i}">to ${en} · ${lang === 'ar' ? forms(i)[0][1] : fr}</option>`).join('')}</select>
-    <button onclick="window.print()">Print chart</button></div>
-    <div id="chart"></div><div id="drill" class="page"></div>
-    ${lang === 'ar' ? '<h2>More verb forms</h2>' + table(['English','He · past','He · present','I · present','I · past'], verbs) : ''}`;
-  verbChart();
+const people = {
+  ar: [
+    ['I', 'ana', 0], ['You · masculine', 'enta', 1], ['You · feminine', 'ente', 2],
+    ['He', 'howwe', 3], ['She', 'hiyye', 4], ['We', 'ne7na', 5],
+    ['You · plural', 'ento', 6], ['They · plural', 'henne', 7]
+  ],
+  fr: [
+    ['I', 'je', 0], ['You · informal', 'tu', 1], ['He', 'il', 2], ['She', 'elle', 2],
+    ['They · singular, if preferred', 'iel', 2], ['We · conversational', 'on', 2],
+    ['We', 'nous', 3], ['You · plural or formal', 'vous', 4],
+    ['They · masculine or mixed', 'ils', 5], ['They · feminine', 'elles', 5]
+  ]
+};
+
+const futureStems = {
+  faire:'fer', voir:'verr', aller:'ir', savoir:'saur', devenir:'deviendr',
+  revenir:'reviendr', courir:'courr', payer:'paier'
+};
+const beginsWithVowel = /^[aeiouéè]/i;
+const wordAt = (forms, index) => forms.split(' ')[index];
+
+function frenchPhrase(person, verb) {
+  return person === 'je' && beginsWithVowel.test(verb) ? 'j’' + verb : person + ' ' + verb;
 }
 
-function verbChart() {
-  const rows = forms(+$('#verb').value);
-  $('#chart').innerHTML = table(['Subject', ...tenses], rows);
-  quiz(rows.flatMap(row => tenses.map((tense, i) => [row[0] + ' · ' + tense, row[i + 1]])), 'Type the verb only, including any helper.');
+function agree(participle, subject) {
+  const ending = {
+    je:'(e)', tu:'(e)', il:'', elle:'e', iel:'(e)', on:'(e)s',
+    nous:'(e)s', vous:'(e)(s)', ils:'s', elles:'es'
+  };
+  return participle + ending[subject];
+}
+
+function fullForms(index, person, code) {
+  const [, subject, i] = person;
+  const [, present, past, bare, infinitive, french, participle] = patterns[index];
+  if (code === 'ar') {
+    const habit = wordAt(present, i);
+    const base = wordAt(bare, i);
+    return [habit, wordAt(past, i), 'ra7 ' + base, '3am ' + base, 'ma ' + habit]
+      .map(verb => subject + ' ' + verb);
+  }
+  const verb = wordAt(french, i);
+  const usesEtre = ['aller','arriver','devenir','revenir'].includes(infinitive);
+  const etre = wordAt('suis es est sommes êtes sont', i);
+  const avoir = wordAt('ai as a avons avez ont', i);
+  const aller = wordAt('vais vas va allons allez vont', i);
+  const stem = futureStems[infinitive] || infinitive.replace(/re$/, 'r');
+  const future = stem + wordAt('ai as a ons ez ont', i);
+  const negative = (beginsWithVowel.test(verb) ? 'n’' : 'ne ') + verb + ' pas';
+  const perfect = usesEtre ? etre + ' ' + agree(participle, subject) : avoir + ' ' + participle;
+  const ongoing = etre + (beginsWithVowel.test(infinitive) ? ' en train d’' : ' en train de ') + infinitive;
+  return [verb, perfect, aller + ' ' + infinitive, ongoing, negative, future]
+    .map(form => frenchPhrase(subject, form));
+}
+
+function commands(index, code) {
+  const [en, , , bare, infinitive, french] = patterns[index];
+  if (code === 'ar') {
+    return [1, 2, 6].map((i, j) => [
+      people.ar[i][0], wordAt(usage[en][0], j), 'ma ' + wordAt(bare, i)
+    ]);
+  }
+  return [1, 3, 4].map((i, j) => {
+    let form = wordAt(french, i);
+    if (infinitive === 'savoir') form = ['sache', 'sachons', 'sachez'][j];
+    if (i === 1 && (infinitive.endsWith('er') || infinitive === 'ouvrir')) form = form.replace(/s$/, '');
+    const negative = (beginsWithVowel.test(form) ? 'n’' : 'ne ') + form + ' pas';
+    return [['You · informal', 'Let’s', 'You · formal or plural'][j], form, negative];
+  });
+}
+
+const lessonNotes = {
+  ar: [
+    'Compare the starts of the words. B- often marks a habit. The t sound appears with you and she. The subject can drop when the form or context makes it clear.',
+    'Look at the endings. We often ends in -na, plural you in -to and they in -o. A stem can change, so learn the past alongside the present.',
+    'For the future put ra7 before the verb. Use the form without the habitual b-. The second word still changes with the person.',
+    'For something happening right now use 3am and a verb. This chart uses the form without b-. You may also hear a b- form after 3am.',
+    'To deny a habit, place ma just before the present verb. Keep the person marking. In the past use ma plus the past form.',
+    'Address one person or a group directly. Listen for -e and -o. For a negative command use ma with the matching you form without the habitual b-.'
+  ],
+  fr: [
+    'Notice which spellings sound alike. In regular -er verbs, -e, -es and -ent are usually silent. Nous and vous have more distinctive endings.',
+    'The passé composé uses a conjugated helper plus a past participle. With être, the ending agrees with the subject. Parentheses mark optional endings. Type the spelling that fits your example.',
+    'Conjugate aller and leave the next verb in the infinitive. This is a common way to talk about plans.',
+    'The present can already mean right now. To emphasize an action in progress use être en train de plus the infinitive. De shortens to d’ before a vowel.',
+    'Place ne and pas around the conjugated verb. Ne becomes n’ before a vowel. In conversation the ne often drops.',
+    'Leave out the subject. Use the tu, nous or vous form. Most -er verbs drop the final s in the tu command. Add ne and pas to make it negative.',
+    'The futur simple uses one word. Add -ai, -as, -a, -ons, -ez or -ont to the future stem. For many verbs the infinitive is the stem. Verbs in -re drop the final e.'
+  ]
+};
+
+function conjugate() {
+  const topics = ['Present', 'Past', lang === 'ar' ? 'Future' : 'Near future',
+    'In progress', 'Negative', 'Commands'];
+  if (lang === 'fr') topics.push('Simple future');
+  main.innerHTML = `<small>${labels[lang]} · ${patterns.length} verbs</small><h1>Conjugation</h1>
+    <p>Choose a verb. Read down to see what changes with each person, then pick a form to practice.</p>
+    <div class="row"><select id="verb" aria-label="Verb" onchange="verbChart()">
+      ${patterns.map(([en, , , , fr], i) => `<option value="${i}">to ${en} · ${lang === 'ar' ? verbs.find(v => v[0] === en)[1] : fr}</option>`).join('')}
+    </select><button onclick="window.print()">Print chart</button></div>
+    <div id="forms" class="row tools">${topics.map((topic,i) =>
+      `<button onclick="verbChart(${i})" aria-pressed="false">${topic}</button>`).join('')}</div>
+    <div id="chart"></div>
+    <div class="row tools"><label for="focusPerson">Practice</label>
+      <select id="focusPerson" onchange="verbChart()">
+        <option value="all">Everyone in this chart</option>
+        ${people[lang].map(([en, name], i) => `<option value="${i}">${en} · ${name} across tenses</option>`).join('')}
+      </select>
+    </div><div id="drill" class="page"></div>
+    <section><h2>We and us in a sentence</h2>
+    ${lang === 'ar'
+      ? '<p><b>Ne7na mnshouf Sam.</b> We see Sam. The verb changes because we do the seeing.</p><p><b>Sam byshoufna.</b> Sam sees us. Attach -na to the verb for us. Compare <b>henne byshoufouna</b> (they see us).</p>'
+      : '<p><b>Nous voyons Sam.</b> We see Sam. In conversation, try <b>On voit Sam.</b></p><p><b>Sam nous voit.</b> Sam sees us. The verb agrees with Sam. Put nous before the verb for us. Compare <b>Ils nous voient.</b> (They see us.)</p>'}
+    <details><summary>Try it · They understand us.</summary>
+    <p>${lang === 'ar' ? 'Henne byefhamouna.' : 'Ils nous comprennent. / Elles nous comprennent.'}</p></details></section>`;
+  verbChart(0);
+}
+
+function verbChart(topic = Number($('#forms').dataset.topic)) {
+  const focus = $('#focusPerson');
+  if (Number($('#forms').dataset.topic) !== topic) focus.value = 'all';
+
+  focus.closest('div').style.display = topic === 5 ? 'none' : '';
+  const index = Number($('#verb').value);
+  const [en, , , , infinitive] = patterns[index];
+  const [, lb, fr, meaning] = usage[en];
+  const ar = lang === 'ar';
+  const imperative = topic === 5;
+  const buttons = [...document.querySelectorAll('#forms button')];
+  $('#forms').dataset.topic = topic;
+  buttons.forEach((button, i) => {
+    button.classList.toggle('selected', topic === i);
+    button.setAttribute('aria-pressed', String(topic === i));
+  });
+  const title = buttons[topic].textContent;
+  const headers = imperative ? ['Address', 'Do', 'Don’t'] : ['Person', title];
+  const rows = imperative ? commands(index, lang) : people[lang].map(person => {
+    const forms = fullForms(index, person, lang);
+    return [person[0], forms[topic === 6 ? 5 : topic]];
+  });
+  const first = fullForms(index, people[lang][0], lang);
+  const present = first[0];
+  let note = lessonNotes[lang][topic];
+  if (topic === 3 && ['know','hear','see','understand'].includes(en)) {
+    note += ' This verb often describes a state. Prefer the simple present for its usual meaning. The ongoing pattern is shown for comparison.';
+  }
+  if (topic === 1 && !ar) {
+    note += ['aller','arriver','devenir','revenir'].includes(infinitive)
+      ? ' This verb uses être. For example, nous takes -s or -es.'
+      : ' This verb uses avoir.';
+  }
+  if (topic === 6 && futureStems[infinitive]) note += ' The stem here is ' + futureStems[infinitive] + '-.';
+  if (imperative && en === 'know') note += ' This command is uncommon. Think of the expression “Know that…”';
+  const pastWords = {
+    speak:'spoke', eat:'ate', drink:'drank', write:'wrote', do:'did', see:'saw', study:'studied',
+    open:'opened', go:'went', say:'said', know:'knew', hear:'heard', sleep:'slept', become:'became',
+    order:'ordered', play:'played', understand:'understood', return:'returned', arrive:'arrived',
+    cook:'cooked', pay:'paid', run:'ran', ask:'asked', laugh:'laughed', dance:'danced', take:'took',
+    leave:'left', plant:'planted', cross:'crossed'
+  };
+  const part = en === 'run' ? 'running' : en === 'see' ? 'seeing' : en.replace(/e$/, '') + 'ing';
+  const ongoing = topic === 3 && ['know','understand','see','hear'].includes(en);
+  const selected = ongoing ? 0 : topic;
+  const complement = ar ? lb : fr;
+  const examples = [present, first[1], first[2], first[3], first[4], rows[0][1], first[5]];
+  const english = ['I ' + meaning, 'I ' + meaning.replace(en,pastWords[en]),
+    'I’m going to ' + meaning, 'I’m ' + meaning.replace(en,part),
+    'I don’t ' + meaning, meaning.replace('my ', 'your '), 'I will ' + meaning];
+  let ending = complement;
+  if (!ar && selected === 4) ending = fr.replace(/^une? /, 'de ').replace(/^de l’eau/, 'd’eau');
+  if (selected === 5) ending = ending.replace('mes ', 'tes ').replace('rfe2ate', 'rfe2atak');
+  const example = examples[selected] + ' ' + ending;
+  const translation = english[selected];
+  $('#chart').innerHTML = `<h2>To ${en} · ${title}</h2><p>${note}</p>
+    ${table(headers, rows)}
+    <p><small>Everyday example · ${ongoing ? 'Present' : title}</small><br><b>${example[0].toUpperCase() + example.slice(1)}.</b> ${translation[0].toUpperCase() + translation.slice(1)}.</p>
+    <p>${ar ? 'Spoken Lebanese varies by region. This chart uses one common chat spelling.' :
+      'On often means we in conversation and takes the same verb form as il. Iel is used by some people for singular they. Ask which agreement they prefer.'}</p>`;
+  if (!imperative && focus.value !== 'all') {
+    const person = people[lang][Number(focus.value)];
+    const forms = fullForms(index, person, lang);
+    const mixed = forms.map((form, i) => [buttons[i === 5 ? 6 : i].textContent, form]);
+    $('#chart').insertAdjacentHTML('beforeend', '<h3>' + person[0] + ' · ' + en + '</h3>' +
+      table(['Form', 'Example'], mixed));
+    quiz(mixed.map(([tense, answer]) => [person[0] + ' · ' + tense + ' · ' + en, answer]),
+      'Write the whole form, including the subject.');
+    return;
+  }
+  quiz(rows.flatMap(([person, ...forms]) => forms.map((form, j) =>
+    [person + ' · ' + (imperative ? headers[j+1] + ' · ' : title + ' · ') + en, form])),
+    imperative ? 'Write the whole command without a subject.' : 'Type the full form, including the subject.');
 }
 
 function zodiac() {
@@ -128,7 +339,10 @@ function quiz(items, instruction) {
     }
     $('#drill form').onsubmit = event => {
       event.preventDefault();
-      if (clean($('#drill input').value) === clean(target)) reveal('Correct! ');
+      const answer = clean($('#drill input').value);
+      const variants = ['','e','s','es'].map(ending => target.replace(/\(e\)\(s\)/, ending));
+      const accepted = variants.flatMap(text => [text.replace('(e)', ''), text.replace('(e)', 'e')]);
+      if (accepted.some(text => clean(text) === answer)) reveal('Correct! ');
       else feedback.textContent = 'Try again. Check the ending and any helper words.';
     };
     $('#reveal').onclick = () => reveal('Answer · ');

@@ -33,7 +33,7 @@ Each language has 30 lessons, including a series on queer conversations. Open **
 
 A full lesson has 40 steps. Aim for 15 minutes of guided study. After the core exercises, finish 15 minutes of active practice in total to mark the lesson complete. Extra rounds come in sets of four. The timer pauses after a minute without interaction or when you leave the tab. Use Practice for short drills without a time requirement.
 
-Workbook has a printable sheet for every lesson. Show the answer key before printing if you want it on a separate page. Conjugation covers eight verbs in three tenses. Zodiac includes all twelve signs and a speaking lesson.
+Workbook has a printable sheet for every lesson. Show the answer key before printing if you want it on a separate page. Conjugation covers all 29 verbs in both languages. Switch between present, past, future, action in progress, negative forms and commands. French also has a separate simple future chart. Zodiac includes all twelve signs and a speaking lesson.
 
 Progress and bookmarks from the earlier version carry over. In-progress lessons restart at the first card because the exercise order changed. Free writing is temporary.  The study log counts a phrase as recalled after an unassisted correct answer on two different days.
 
