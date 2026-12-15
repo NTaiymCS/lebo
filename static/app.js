@@ -2,8 +2,6 @@ const onPages = document.documentElement.dataset.host === 'pages';
 const $ = selector => document.querySelector(selector);
 const main = $('main');
 const language = $('#language');
-const levels = ['First steps', 'Daily life', 'Making plans', 'Conversation', 'Opinions', 'Nuance'];
-const modes = ['Read & listen', 'Recall', 'Write', 'Speak'];
 let lessons, verbs, phrases, progress, lang;
 let session, recorder, recordingTimer;
 let pendingSave = Promise.resolve();
@@ -66,6 +64,12 @@ async function switchLanguage() {
           current: 0, steps: {}, completed: [], saved: [], recall: {}, daily: {}, seconds: {}
         }
       : await request('/api/progress/' + lang);
+    if (!progress.courseVersion) {
+      // The previous lessons had only sixteen steps. Keep old bookmarks and recall.
+      progress.steps = {};
+      progress.courseVersion = 2;
+      save();
+    }
     localStorage.setItem('lebo-language', lang);
     render();
   } catch (error) {
@@ -92,18 +96,14 @@ function notebook() {
   const current = progress.current;
   const count = progress.completed.length;
   const recalled = Object.values(progress.recall).filter(days => days.length >= 2).length;
-  const list = lessons.map((lesson, i) => {
-    const done = progress.completed.includes(i);
-    const heading = i % 3 === 0 ? `<section><small>${levels[i / 3]}</small></section>` : '';
-    return heading + `<button class="lesson" onclick="start(${i})">
-      <span class="number">${String(i + 1).padStart(2, '0')}</span>
-      ${lesson.title}<span>${done ? '✓' : progress.steps[i] ? 'Resume' : '→'}</span></button>`;
-  }).join('');
+  const list = chapters.map(([name,...ids]) =>
+    '<section><small>' + name + '</small>' + ids.map(lessonLink).join('') + '</section>').join('');
+  const chapter = chapters.find(group => group.includes(current))[0];
 
   main.innerHTML = `<div class="layout">
-    <div><small>Lesson ${current + 1} / ${lessons.length} &nbsp; · &nbsp; ${levels[Math.floor(current / 3)]}</small>
+    <div><small>Lesson ${order.indexOf(current) + 1} / ${lessons.length} &nbsp; · &nbsp; ${chapter}</small>
       <h1>${lessons[current].title}</h1>
-      <p>15 minutes of guided study, then 15 minutes of active practice.</p>
+      <p>New here? <a href="#basics">Learn sounds and build your first sentence.</a></p><p>Aim for 15 minutes of guided study and 15 minutes of active practice.</p>
       <button class="primary" onclick="start(${current})">
         ${progress.steps[current] ? 'Pick up where I left off' : 'Open lesson'} →</button>
     </div>
@@ -115,20 +115,19 @@ function notebook() {
       ${recalled} of ${phrases.length} phrases recalled on two separate days
       ${onPages ? '<p>Progress is saved in this browser.</p>' : ''}
     </aside></div>
-    <section><h2>Contents</h2>${list}</section>`;
+    <section><h2>Contents</h2><p>Start at the top or jump to <a href="#queer">Queer conversations</a> or <a href="#zodiac">The zodiac</a>.</p>${list}</section>`;
 }
 
 function practice() {
   main.innerHTML = `<h1>Practice</h1>
-    <select id="topic" aria-label="Lesson">${lessons.map((item, i) =>
-      `<option value="${i}">${item.title}</option>`).join('')}</select>
+    <select id="topic" aria-label="Lesson">${topicPicker()}</select>
     <section>${modes.map((mode, i) => `<button class="lesson"
        onclick="start(Number($('#topic').value), ${i})">${mode}<span>→</span></button>`).join('')}</section>`;
   $('#topic').value = progress.current;
 }
 
 function words() {
-  main.innerHTML = `<h1>Word list</h1>
+  main.innerHTML = `<h1>Word list</h1><p><a href="#basics">First 32 words &amp; sentence builder</a></p><br>
     <select id="group" aria-label="Word group"><option>All phrases</option><option>Saved</option>
     ${lang === 'ar' ? '<option>Verb charts</option>' : ''}</select>
     <input id="search" type="search" placeholder="Find a word or translation">
@@ -174,15 +173,31 @@ function render() {
   for (const link of document.querySelectorAll('nav a')) {
     link.classList.toggle('active', link.hash === hash);
   }
-  if (hash === '#practice') practice();
+  if (hash === '#basics') basics();
+  else if (hash === '#verbs') conjugate();
+  else if (hash === '#workbook') workbook();
+  else if (hash === '#zodiac') zodiac();
+  else if (hash === '#queer') queerGuide();
+  else if (hash === '#practice') practice();
   else if (hash === '#words') words();
   else notebook();
   window.scrollTo(0, 0);
 }
 
+function lessonLink(i) {
+  const status = progress.completed.includes(i) ? '✓' : progress.steps[i] ? 'Resume' : '→';
+  return `<button class="lesson" onclick="start(${i})">
+    <span class="number">${String(order.indexOf(i) + 1).padStart(2, '0')}</span>
+    ${lessons[i].title}<span>${status}</span></button>`;
+}
+
+const modes = ['Read & listen', 'Recall', 'Write', 'Speak', 'Word parts',
+  'Fill the gap', 'Build a sentence', 'Translate', 'Conversation', 'Meaning', 'Swap a detail'];
+const rounds = [0,4,9,1,5,6,2,7,3,8];
+
 function start(unit, mode = null) {
   const step = mode === null ? progress.steps[unit] || 0 : 0;
-  session = {unit, mode, step, elapsed: 0};
+  session = {unit, mode, step, elapsed: 0, answers: new Map()};
   if (mode === null) {
     progress.current = unit;
     save();
@@ -190,75 +205,152 @@ function start(unit, mode = null) {
   exercise();
 }
 
+function cardType(step) {
+  if (step < rounds.length * 4) return rounds[Math.floor(step / 4)];
+  return [10,5,6,7,3,8][Math.floor((step - 40) / 4) % 6];
+}
+
 function exercise() {
   const {unit, step, mode} = session;
-  const kind = mode ?? Math.floor(step / 4);
-  const id = unit * 4 + step % 4;
+  const kind = mode ?? cardType(step);
+  const pos = step % 4;
+  const earlier = order.slice(0, order.indexOf(unit)).filter(i => progress.completed.includes(i));
+  // Interleave earlier lessons with new material during extra rounds.
+  const mix = step >= 44 && earlier.length && pos % 2 && [5,6,7,3].includes(kind);
+  const source = mix ? earlier[(Math.floor(step/4)+pos) % earlier.length] : unit;
+  const id = source * 4 + pos;
   const phrase = phrases[id];
-  const show = kind === 0 || kind === 3;
-  const lesson = lessons[unit];
-  session.id = id;
-  session.kind = kind;
-  session.key = unit + (kind ? '-active' : '-study');
-  session.assisted = false;
-  session.answered = false;
+  const lesson = lessons[source];
+  const example = phrase.example;
+  const pair = example[lang];
+  const sentence = pair.join(' ');
+  const meaning = example.en.join(' ');
+  const guided = [0,4,9].includes(kind);
+  const review = step >= 40;
+  const gap = (pos + Math.floor((step + 8) / 24)) % 2;
+  const target = {5:pair[gap], 6:sentence, 7:sentence, 9:example.en[pos % 2]}[kind] || display(phrase);
+  const prompt = [display(phrase), phrase.en, phrase.en, display(phrase), sentence,
+    meaning, meaning, meaning, 'Your turn', pair[pos % 2], 'Change one detail'][kind];
+  Object.assign(session, {id, kind, target, assisted:false, answered:false,
+    key: unit + (guided ? '-study' : '-active')});
   const controls = `<div class="row"><button onclick="listen(${id})">Listen</button>
     <button onclick="listen(${id}, 0.7)">Slow</button>
     <button onclick="bookmark(${id}, this)">${saveLabel(id)}</button></div>`;
 
   main.innerHTML = `<div class="study">
-    <div class="row"><button onclick="render()">← Back</button>
-      <small>${modes[kind]} · ${step + 1} / ${mode === null ? 16 : 4}</small>
+    <div class="row"><button onclick="render()">Save & exit</button>
+      <small>${review ? 'Extra practice' : modes[kind]} · ${mode !== null ? pos+1 + ' / 4' : review ? step-39 : step+1 + ' / 40'}</small>
       <time></time></div>
-    <div class="page"><small>${lesson.title}</small>
-      <h2>${show ? display(phrase) : phrase.en}</h2>
-      ${show ? '<p>' + phrase.en + '</p>' + controls : ''}
+    <small id="idle" hidden>Timer paused · Tap or scroll to resume</small>
+    <div class="page"><small>${lesson.title} · ${guided ? 'Guided study' : 'Active practice'}</small>
+      <h2>${prompt}</h2>
+      ${kind === 0 || kind === 3 ? '<p>' + phrase.en + '</p>' + controls : ''}
       <div id="task"></div><p id="result" role="status"></p>
-      <button class="primary" id="next" hidden onclick="advance()">Continue →</button>
+      <div class="row"><button onclick="previous()" ${step ? '' : 'disabled'}>← Previous</button>
+      <button class="primary" id="next" hidden onclick="advance()">Continue →</button></div>
     </div></div>`;
   const task = $('#task');
   if (kind === 0) {
-    task.innerHTML = `<p>${lesson.tips[lang]}</p>
-      <p>Playback approximates the spelling. Local voices may have a different accent.</p><p>Spend about 3–4 minutes here. Repeat slowly, cover the phrase and say it again.
-      Try it in a short exchange.</p>`;
+    const tip = phrase.notes?.[lang] || (pos === 0 ? lesson.tips[lang] : '');
+    task.innerHTML = `<p>${tip}</p><h3>In conversation</h3><b>${sentence}</b>
+      <p>${meaning}</p><p>Repeat both versions. Cover the first one and say it again from memory.</p>
+      ${pos === 0 ? '<details><summary>What you’ll do by the end</summary><p>' + prompts[unit] + '</p></details>' : ''}`;
     $('#next').hidden = false;
-  } else if (kind === 1) {
-    const options = lesson.phrases.map((item, i) => ({item, i, order: Math.random()}));
-    task.innerHTML = options.sort((a, b) => a.order - b.order).map(({item, i}) =>
-      `<button class="lesson" onclick="check(${unit * 4 + i})">${display(item)}</button>`).join('');
-  } else if (kind === 2) {
-    task.innerHTML = `<form class="row"><input required id="answer" autocomplete="off"
+  } else if (kind === 4) {
+    task.innerHTML = `<p>${meaning}</p>${pos === 0 ? "<p>"+patternNote(unit)+"</p>" : ""}${table([labels[lang], 'Meaning in context'],pair.map((word,j)=>[word,example.en[j]]))}
+      <p>Read the two parts separately, then join them without a pause. Hide the second part and recall it.</p>
+      <button onclick="this.parentElement.querySelector('tbody').hidden ^= true">Hide / show meanings</button>`;
+    $('#next').hidden = false;
+  } else if (kind === 1 || kind === 9) {
+    const choices = lesson.phrases.map(item => kind === 1 ? display(item) : item.example.en[pos%2]);
+    if (kind === 9) task.innerHTML = '<p>In “' + sentence + '”, what does this part mean?</p>';
+    const unique = [...new Set(choices)];
+    if (unique.length === 1) unique.push(example.en[1-pos%2]);
+    for (const value of unique.sort(() => Math.random() - .5)) {
+      const button = document.createElement('button');
+      button.className = 'lesson';
+      button.textContent = value;
+      button.onclick = () => check(value);
+      task.append(button);
+    }
+  } else if ([2,5,7].includes(kind)) {
+    const cue = kind === 5 ? pair.map((v,i) => i === gap ? '____' : v).join(' ')
+      : kind === 2 ? 'Write the original flashcard.' : 'Write the complete example sentence.';
+    task.innerHTML = `<h3>${cue}</h3><form class="row"><input required id="answer" autocomplete="off"
       spellcheck="false" placeholder="${lang === 'ar' ? 'Lebanese transliteration' : 'French'}">
-      <button>Check</button></form><button onclick="hint()">Show spelling</button>`;
-    $('form').onsubmit = event => { event.preventDefault(); check(); };
-    $('#answer').focus();
-  } else {
-    task.innerHTML = `<p>Say the phrase, then stop the recording. Whisper runs on your computer.</p>
+      <button>Check</button></form><button onclick="hint()">Show answer</button>`;
+    $('form').onsubmit = event => { event.preventDefault(); check($('#answer').value); };
+  } else if (kind === 6) {
+    task.innerHTML = '<p>Tap the words in order. Tap a chosen word to put it back.</p><div id="built" class="row"></div><div id="pool" class="row"></div><button id="verify">Check</button> <button onclick="hint()">Show answer</button>';
+    for (const word of tokens(sentence)) {
+      const button = document.createElement('button');
+      button.textContent = word;
+      button.onclick = () => {
+        if (!session.answered) (button.parentElement.id === 'pool' ? $('#built') : $('#pool')).append(button);
+      };
+      $('#pool').append(button);
+    }
+    $('#verify').onclick = () => check([...$('#built').children].map(b => b.textContent).join(' '));
+  } else if (kind === 3) {
+    task.innerHTML = `<p>Record just the phrase first. Then practice using it in a sentence. Replay the recording to compare your timing.</p>
       <div class="row"><button id="mic" onclick="record()">Record</button>
       <button onclick="accept('Self-review only.', false)">I practiced without a mic</button></div>`;
+  } else {
+    const tasks = ['Write the opening line.', 'Reply as the other person.', 'Add a question or change one detail.', 'Close the exchange. Read both roles aloud.'];
+    const prior = [...session.answers].filter(([n]) => n < step && n >= step-pos);
+    task.innerHTML = `<p>${prompts[unit]}</p><div id="dialogue"></div>
+      <b>${kind === 10 ? 'Rewrite “' + sentence + '” with a different name, time or idea.' : tasks[pos]}</b>
+      <textarea rows="3" aria-label="Your line" maxlength="400"></textarea>
+      <p>Use fictional details. Your free writing stays here only during this session.</p>
+      <button id="review">Review my line</button>`;
+    $('#dialogue').textContent = prior.map(([n,line]) => (n%2 ? 'B · ' : 'A · ') + line).join('\n');
+    $('textarea').value = session.answers.get(step) || '';
+    $('#review').onclick = () => {
+      const line = $('textarea').value.trim();
+      if (clean(line).length < 2) return $('#result').textContent = 'Write a line to review.';
+      session.answers.set(step, line);
+      accept('Self-check · Compare your word order with “' + sentence + '”. Does your line fit the exchange? Read it at a natural pace.', false);
+    };
   }
   updateClock();
+  window.scrollTo(0,0);
+}
+
+function previous() {
+  if (!session.step) return;
+  changeStep(session.step - 1);
+}
+
+function changeStep(step) {
+  releaseClip();
+  clearTimeout(recordingTimer);
+  window.speechSynthesis?.cancel();
+  if (recorder?.state === 'recording') recorder.stop();
+  session.step = step;
+  lastAction = Date.now();
+  if (session.mode === null) {
+    progress.steps[session.unit] = step;
+    save();
+  }
+  exercise();
 }
 
 function hint() {
   session.assisted = true;
-  $('#result').textContent = display(phrases[session.id]);
+  $('#result').textContent = session.target;
 }
 
 function clean(text) {
   return text.normalize('NFC').toLowerCase().replace(/[^\p{L}0-9]/gu, '');
 }
 
-function check(choice) {
+function check(value) {
   if (session.answered) return;
-  const target = display(phrases[session.id]);
-  const correct = choice === undefined ? clean($('#answer').value) === clean(target) : choice === session.id;
-  if (correct) accept('Correct! ' + target);
-  else {
+  if (clean(value) === clean(session.target)) {
+    accept('Correct! ' + session.target, [1,2].includes(session.kind));
+  } else {
     session.assisted = true;
-    $('#result').textContent = choice === undefined
-      ? 'Try the spelling used in this lesson.'
-      : display(phrases[choice]) + ' means “' + phrases[choice].en + '”. Try again.';
+    $('#result').textContent = 'Try again. Check the word order and spelling used in the lesson.';
   }
 }
 
@@ -274,30 +366,22 @@ function accept(message, credit = true) {
 }
 
 function advance() {
-  releaseClip();
-  clearTimeout(recordingTimer);
-  const {unit, mode} = session;
-  window.speechSynthesis?.cancel();
-  if (recorder?.state === 'recording') recorder.stop();
-  if (++session.step === (mode === null ? 16 : 4)) {
-    if (mode !== null) return render();
-    const active = progress.seconds[unit + '-active'] || 0;
-    session = null;
-    main.innerHTML = `<div class="study"><h2>Round complete</h2>
-      <p>Guided study ${clock(progress.seconds[unit + '-study'])} · Active practice ${clock(active)} / 15:00</p>
-      <p>Switch roles and try the same conversation without looking at the answers.</p>
-      <div class="row"><button onclick="repeat(${unit})">Repeat active practice</button>
-      <button class="primary" onclick="finish(${unit})">Complete lesson</button></div></div>`;
-  } else {
-    if (mode === null) progress.steps[unit] = session.step;
-    exercise();
-  }
+  const {unit, mode, step} = session;
+  if (mode !== null && step === 3) return render();
+  if (mode !== null || step < 39 || (step+1) % 4 !== 0) return changeStep(step + 1);
+  const active = progress.seconds[unit + '-active'] || 0;
+  const study = progress.seconds[unit + '-study'] || 0;
+  const ready = active >= 900;
   save();
-}
-
-function repeat(unit) {
-  progress.steps[unit] = 4;
-  start(unit);
+  session.paused = true;
+  main.innerHTML = `<div class="study"><h2>${ready ? 'Practice goal reached' : 'Round complete'}</h2>
+    <p>Guided study ${clock(study)} · Active practice ${clock(active)} / 15:00</p>
+    <progress max="900" value="${active}"></progress>
+    <p>${ready ? 'Use the worksheet to review tomorrow.' : clock(900-active) + ' of active practice left. Keep practicing in four-card rounds or save your place for later.'}</p>
+    <div class="row"><button onclick="session.paused=false;changeStep(${step})">← Previous</button>
+    <button onclick="session.paused=false;changeStep(${step+1})">${modes[cardType(step+1)]} →</button>
+    ${ready ? '<button class="primary" onclick="finish('+unit+')">Complete lesson</button>' : ''}
+    <button onclick="progress.steps[${unit}]=${step+1};render()">Save & exit</button></div></div>`;
 }
 
 function finish(unit) {
@@ -305,8 +389,8 @@ function finish(unit) {
   delete progress.steps[unit];
   delete progress.seconds[unit + '-active'];
   delete progress.seconds[unit + '-study'];
-  const next = lessons.findIndex((_, i) => !progress.completed.includes(i));
-  progress.current = next < 0 ? unit : next;
+  const next = order.find(i => !progress.completed.includes(i));
+  progress.current = next ?? unit;
   save();
   render();
 }
@@ -316,8 +400,15 @@ function updateClock() {
     ? clock(progress.seconds[session.key]) + ' / 15:00' : clock(session.elapsed);
 }
 
+let lastAction = Date.now();
+for (const event of ['pointerdown', 'keydown', 'input', 'scroll']) {
+  document.addEventListener(event, () => lastAction = Date.now());
+}
 setInterval(() => {
-  if (!session || document.hidden || !document.hasFocus()) return;
+  if (!session || session.paused || document.hidden || !document.hasFocus()) return;
+  const idle = Date.now() - lastAction > 60000;
+  $('#idle').hidden = !idle;
+  if (idle) return;
   const today = dateKey();
   progress.daily[today] = (progress.daily[today] || 0) + 1;
   if (session.mode === null) {
@@ -420,7 +511,7 @@ async function record() {
 }
 
 async function init() {
-  ({lessons, verbs} = await request(onPages ? './lessons.json' : '/api/course'));
+  ({lessons, verbs} = await request(onPages ? './lessons.json?v=2' : '/api/course'));
   phrases = lessons.flatMap(lesson => lesson.phrases);
   language.value = localStorage.getItem('lebo-language') || 'ar';
   language.onchange = switchLanguage;
@@ -503,7 +594,7 @@ async function checkRecording(clip, code, id) {
     throw Error('Whisper could not load or run. Check your connection or replay the clip for self-review.');
   }
   const target = phrases[id];
-  const tip = lessons[Math.floor(id / 4)].tips[code];
+  const tip = target.notes?.[code] || lessons[Math.floor(id / 4)].tips[code];
   if (code === 'fr') {
     const match = clean(text) === clean(target.fr);
     return {match, message: match ? 'Phrase recognized.' : 'Heard “' + text + '”. ' + tip};

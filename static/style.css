@@ -92,3 +92,67 @@ section { margin-top: 38px; }
   .lesson, summary { gap: 10px; }
 }
 audio { max-width: 100%; }
+
+header { gap: 14px; }
+nav { gap: 18px; font-size: 15px; }
+header select { max-width: 180px; }
+main, .study, .page { min-width: 0; overflow-wrap: anywhere; }
+main > p { max-width: 74ch; }
+#built {
+  background: #f6f2e9;
+  border-bottom: 2px dotted var(--wine);
+  padding: 6px;
+  min-height: 60px;
+}
+#pool { min-height: 52px; }
+#dialogue { white-space: pre-line; margin-bottom: 16px; }
+textarea {
+  font: inherit;
+  padding: 10px;
+  margin: 10px 0;
+  resize: vertical;
+  width: 100%;
+  border: 1px solid var(--rule);
+  color: inherit;
+  background: #fffefa;
+}
+.scroll { overflow-x: auto; margin: 22px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--rule); text-align: left; }
+th { background: #efe7d8; font-weight: 600; }
+tbody tr:hover { background: #fffdfa; }
+#paper { margin-top: 26px; padding: 32px; background: white; }
+#paper label { display: block; margin-bottom: 8px; }
+.line { border: 0; border-bottom: 1px solid #777; padding: 6px; }
+#key { padding-top: 22px; border-top: 1px solid var(--rule); }
+#drill { max-width: 720px; }
+nav [href="#queer"] { text-decoration: underline; text-decoration-color: #a93e65; }
+@media (max-width: 1050px) {
+  nav { order: 3; width: 100%; gap: 8px 18px; justify-content: flex-start; }
+}
+@media (max-width: 600px) {
+  #paper { padding: 12px; }
+  th, td { padding: 9px 6px; font-size: 14px; }
+  .page { margin-top: 16px; }
+  .row { gap: 8px; }
+  header { padding: 12px 0; }
+  .study .page { padding: 15px; }
+  .study button { padding: 9px 10px; }
+}
+@media print {
+  @page { margin: 14mm; }
+  body { width: 100%; background: white; color: black; font: 11pt/1.35 Georgia, serif; }
+  main, #paper { margin: 0; padding: 0; }
+  header, .tools, button, select, #drill, #status { display: none !important; }
+  h1 { font-size: 24pt; }
+  h2 { font-size: 19pt; margin: 4pt 0; }
+  h3 { font-size: 14pt; margin: 10pt 0 5pt; }
+  #paper p { margin: 4pt 0; }
+  #paper label { margin: 0; line-height: 21pt; }
+  .line { padding: 0; }
+  textarea { height: 85pt; }
+  #key { break-before: page; }
+  .scroll { overflow: visible; }
+  tr, label { break-inside: avoid; }
+  th, td { padding: 4pt; }
+}

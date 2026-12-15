@@ -18,7 +18,7 @@ class NotebookTests(unittest.TestCase):
     def test_course(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         course = self.client.get("/api/course").json()
-        self.assertEqual(len(course["lessons"]), 18)
+        self.assertEqual(len(course["lessons"]), 30)
         for lesson in course["lessons"]:
             self.assertEqual(len(lesson["phrases"]), 4)
             for phrase in lesson["phrases"]:
@@ -48,3 +48,18 @@ class NotebookTests(unittest.TestCase):
 
     def test_empty_speech(self):
         self.assertFalse(main.feedback("fr", 0, "")["match"])
+
+    def test_workbook_examples(self):
+        for lesson in main.course['lessons']:
+            for phrase in lesson['phrases']:
+                example = phrase['example']
+                for key in ('ar', 'fr', 'en'):
+                    self.assertEqual(len(example[key]), 2)
+                    self.assertTrue(all(part.strip() for part in example[key]))
+                self.assertNotRegex(' '.join(example['ar']), '[\u0600-\u06ff]')
+
+    def test_greeting_note(self):
+        greeting, question = main.phrases[:2]
+        self.assertNotIn('Kifak', greeting['notes']['ar'])
+        self.assertIn('Kifak', question['notes']['ar'])
+        self.assertIn('kifik', question['notes']['ar'])

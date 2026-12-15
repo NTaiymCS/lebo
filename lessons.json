@@ -3,58 +3,186 @@
     {
       "title": "Greetings & introductions",
       "tips": {
-        "ar": "Use -ak with a man and -ik with a woman in these greetings. Read 7 as a deep breathy h.",
-        "fr": "Keep bon short and nasal. In vous, round your lips for ou and leave the s silent."
+        "ar": "Mar7aba means hello. Say mar • 7a • ba with a deep, breathy 7.",
+        "fr": "Bonjour is a daytime hello. Let the vowel in bon resonate through your nose."
       },
       "phrases": [
         {
           "en": "Hello",
           "latin": "Mar7aba",
-          "fr": "Bonjour"
+          "fr": "Bonjour",
+          "notes": {
+            "ar": "Say mar • 7a • ba. The 7 is a deeper, airy h. Try greeting one person, then a whole room. The greeting stays the same.",
+            "fr": "Bon means good and jour means day. Say bonjour to greet someone during the day. Use bonsoir in the evening."
+          },
+          "example": {
+            "en": [
+              "Hello,",
+              "my name is Sam"
+            ],
+            "ar": [
+              "Mar7aba,",
+              "esme Sam"
+            ],
+            "fr": [
+              "Bonjour,",
+              "je m’appelle Sam"
+            ]
+          }
         },
         {
-          "en": "How are you? (to a man)",
+          "en": "How are you? (masculine address in Lebanese)",
           "latin": "Kifak",
-          "fr": "Comment ça va ?"
+          "fr": "Comment ça va ?",
+          "notes": {
+            "ar": "Kif means how. Kifak is a masculine way of addressing someone and kifik is feminine. The ending refers to the listener. If unsure, try Shu l-akhbar? (What’s new?)",
+            "fr": "Ça va ? is a shorter version. Lift your pitch slightly at the end. Answer Ça va bien, merci."
+          },
+          "example": {
+            "en": [
+              "How are you",
+              "today?"
+            ],
+            "ar": [
+              "Kifak",
+              "el yom?"
+            ],
+            "fr": [
+              "Comment ça va",
+              "aujourd’hui ?"
+            ]
+          }
         },
         {
           "en": "My name is Maya",
           "latin": "Esme Maya",
-          "fr": "Je m’appelle Maya"
+          "fr": "Je m’appelle Maya",
+          "notes": {
+            "ar": "Esem means name. Esme means my name. Add a name directly, as in Esme Jo. There is no separate is here.",
+            "fr": "Je means I. Me becomes m’ before a vowel. Je m’appelle literally means I call myself. Replace Maya with any name."
+          },
+          "example": {
+            "en": [
+              "My name is",
+              "Jo"
+            ],
+            "ar": [
+              "Esme",
+              "Jo"
+            ],
+            "fr": [
+              "Je m’appelle",
+              "Jo"
+            ]
+          }
         },
         {
           "en": "Nice to meet you",
           "latin": "Tsharrafna",
-          "fr": "Enchanté"
+          "fr": "Enchanté",
+          "notes": {
+            "ar": "Use this after hearing a name. Say tshar • raf • na, holding the doubled r briefly. The other person can reply with the same phrase.",
+            "fr": "Enchanté and enchantée sound alike. You can also say Ça me fait plaisir (It’s a pleasure) without marking gender."
+          },
+          "example": {
+            "en": [
+              "Nice to meet you,",
+              "Alex"
+            ],
+            "ar": [
+              "Tsharrafna,",
+              "ya Alex"
+            ],
+            "fr": [
+              "Enchanté,",
+              "Alex"
+            ]
+          }
         }
       ]
     },
     {
       "title": "Sounds & spelling",
       "tips": {
-        "ar": "2 is the catch in uh-oh. 3 is a voiced throat sound. 7 is airy. Double vowels last longer. Cover the word and type it from memory.",
-        "fr": "Say u with lips rounded and tongue forward. Ou sounds like oo. In eau, three letters make one o sound."
+        "ar": "2 is the catch in uh-oh. 3 is a voiced throat sound. 7 is airy. Sh and kh each stand for one sound. Chat spellings vary.",
+        "fr": "The vowel in cœur is rounded. In œil glide toward a y sound. Ou in amour sounds like oo. Eau is one o sound."
       },
       "phrases": [
         {
           "en": "Heart",
           "latin": "2alb",
-          "fr": "Cœur"
+          "fr": "Cœur",
+          "example": {
+            "en": [
+              "My heart",
+              "is beating"
+            ],
+            "ar": [
+              "2albe",
+              "3am yde22"
+            ],
+            "fr": [
+              "Mon cœur",
+              "bat"
+            ]
+          }
         },
         {
           "en": "Eye",
           "latin": "3ayn",
-          "fr": "Œil"
+          "fr": "Œil",
+          "example": {
+            "en": [
+              "My eye",
+              "hurts"
+            ],
+            "ar": [
+              "3ayne",
+              "btewja3ne"
+            ],
+            "fr": [
+              "Mon œil",
+              "me fait mal"
+            ]
+          }
         },
         {
           "en": "Love",
           "latin": "7obb",
-          "fr": "Amour"
+          "fr": "Amour",
+          "example": {
+            "en": [
+              "Love",
+              "is important"
+            ],
+            "ar": [
+              "El 7obb",
+              "mohem"
+            ],
+            "fr": [
+              "L’amour",
+              "est important"
+            ]
+          }
         },
         {
           "en": "Water",
           "latin": "Mayy",
-          "fr": "Eau"
+          "fr": "Eau",
+          "example": {
+            "en": [
+              "I want",
+              "water"
+            ],
+            "ar": [
+              "Badde",
+              "mayy"
+            ],
+            "fr": [
+              "Je veux",
+              "de l’eau"
+            ]
+          }
         }
       ]
     },
@@ -68,22 +196,78 @@
         {
           "en": "Thank you",
           "latin": "Shukran",
-          "fr": "Merci"
+          "fr": "Merci",
+          "example": {
+            "en": [
+              "Thank you",
+              "very much"
+            ],
+            "ar": [
+              "Shukran",
+              "ktir"
+            ],
+            "fr": [
+              "Merci",
+              "beaucoup"
+            ]
+          }
         },
         {
           "en": "Please (formal in French)",
           "latin": "Law sama7t",
-          "fr": "S’il vous plaît"
+          "fr": "S’il vous plaît",
+          "example": {
+            "en": [
+              "A coffee",
+              "please"
+            ],
+            "ar": [
+              "2ahwe",
+              "law sama7t"
+            ],
+            "fr": [
+              "Un café",
+              "s’il vous plaît"
+            ]
+          }
         },
         {
           "en": "You’re welcome",
           "latin": "3afwan",
-          "fr": "De rien"
+          "fr": "De rien",
+          "example": {
+            "en": [
+              "You’re welcome",
+              "Sam"
+            ],
+            "ar": [
+              "3afwan",
+              "Sam"
+            ],
+            "fr": [
+              "De rien",
+              "Sam"
+            ]
+          }
         },
         {
           "en": "Excuse me",
           "latin": "3an eznak",
-          "fr": "Excusez-moi"
+          "fr": "Excusez-moi",
+          "example": {
+            "en": [
+              "Excuse me",
+              "where is the station?"
+            ],
+            "ar": [
+              "3an eznak",
+              "wen el ma7atta?"
+            ],
+            "fr": [
+              "Excusez-moi",
+              "où est la gare ?"
+            ]
+          }
         }
       ]
     },
@@ -97,22 +281,78 @@
         {
           "en": "My brother",
           "latin": "Khayye",
-          "fr": "Mon frère"
+          "fr": "Mon frère",
+          "example": {
+            "en": [
+              "My brother",
+              "is here"
+            ],
+            "ar": [
+              "Khayye",
+              "hon"
+            ],
+            "fr": [
+              "Mon frère",
+              "est ici"
+            ]
+          }
         },
         {
           "en": "My sister",
           "latin": "Ekhte",
-          "fr": "Ma sœur"
+          "fr": "Ma sœur",
+          "example": {
+            "en": [
+              "My sister",
+              "works here"
+            ],
+            "ar": [
+              "Ekhte",
+              "bteshtoghel hon"
+            ],
+            "fr": [
+              "Ma sœur",
+              "travaille ici"
+            ]
+          }
         },
         {
           "en": "My friend (female)",
           "latin": "Rfi2te",
-          "fr": "Mon amie"
+          "fr": "Mon amie",
+          "example": {
+            "en": [
+              "My friend",
+              "lives in Paris"
+            ],
+            "ar": [
+              "Rfi2te",
+              "sekne bi Paris"
+            ],
+            "fr": [
+              "Mon amie",
+              "habite à Paris"
+            ]
+          }
         },
         {
           "en": "My family",
           "latin": "3aylte",
-          "fr": "Ma famille"
+          "fr": "Ma famille",
+          "example": {
+            "en": [
+              "My family",
+              "is in Beirut"
+            ],
+            "ar": [
+              "3aylte",
+              "bi Beirut"
+            ],
+            "fr": [
+              "Ma famille",
+              "est à Beyrouth"
+            ]
+          }
         }
       ]
     },
@@ -126,22 +366,78 @@
         {
           "en": "I’d like a coffee",
           "latin": "Badde 2ahwe",
-          "fr": "Je voudrais un café"
+          "fr": "Je voudrais un café",
+          "example": {
+            "en": [
+              "I’d like",
+              "tea"
+            ],
+            "ar": [
+              "Badde",
+              "shay"
+            ],
+            "fr": [
+              "Je voudrais",
+              "du thé"
+            ]
+          }
         },
         {
           "en": "Without sugar",
           "latin": "Bala sekkar",
-          "fr": "Sans sucre"
+          "fr": "Sans sucre",
+          "example": {
+            "en": [
+              "A coffee",
+              "without sugar"
+            ],
+            "ar": [
+              "2ahwe",
+              "bala sekkar"
+            ],
+            "fr": [
+              "Un café",
+              "sans sucre"
+            ]
+          }
         },
         {
           "en": "A little milk",
           "latin": "Shwayyet 7alib",
-          "fr": "Un peu de lait"
+          "fr": "Un peu de lait",
+          "example": {
+            "en": [
+              "Tea",
+              "with milk"
+            ],
+            "ar": [
+              "Shay",
+              "ma3 7alib"
+            ],
+            "fr": [
+              "Du thé",
+              "avec du lait"
+            ]
+          }
         },
         {
           "en": "The bill, please",
           "latin": "El 7seb law sama7t",
-          "fr": "L’addition s’il vous plaît"
+          "fr": "L’addition s’il vous plaît",
+          "example": {
+            "en": [
+              "The bill",
+              "please"
+            ],
+            "ar": [
+              "El 7seb",
+              "law sama7t"
+            ],
+            "fr": [
+              "L’addition",
+              "s’il vous plaît"
+            ]
+          }
         }
       ]
     },
@@ -155,80 +451,248 @@
         {
           "en": "Where is the station?",
           "latin": "Wen el ma7atta",
-          "fr": "Où est la gare ?"
+          "fr": "Où est la gare ?",
+          "example": {
+            "en": [
+              "Where is",
+              "the café?"
+            ],
+            "ar": [
+              "Wen",
+              "el ahwe?"
+            ],
+            "fr": [
+              "Où est",
+              "le café ?"
+            ]
+          }
         },
         {
           "en": "To the right",
           "latin": "3al yamin",
-          "fr": "À droite"
+          "fr": "À droite",
+          "example": {
+            "en": [
+              "The station",
+              "is on the right"
+            ],
+            "ar": [
+              "El ma7atta",
+              "3al yamin"
+            ],
+            "fr": [
+              "La gare",
+              "est à droite"
+            ]
+          }
         },
         {
           "en": "To the left",
           "latin": "3al shmel",
-          "fr": "À gauche"
+          "fr": "À gauche",
+          "example": {
+            "en": [
+              "Turn",
+              "left"
+            ],
+            "ar": [
+              "Lef",
+              "3al shmel"
+            ],
+            "fr": [
+              "Tourne",
+              "à gauche"
+            ]
+          }
         },
         {
           "en": "Straight ahead",
           "latin": "3a tool",
-          "fr": "Tout droit"
+          "fr": "Tout droit",
+          "example": {
+            "en": [
+              "Go",
+              "straight ahead"
+            ],
+            "ar": [
+              "Rou7",
+              "3a tool"
+            ],
+            "fr": [
+              "Va",
+              "tout droit"
+            ]
+          }
         }
       ]
     },
     {
       "title": "Daily routines",
       "tips": {
-        "ar": "Listen for b- marking habitual actions. Compare bfi2 written bfi2 with fi2. Keep 2 short.",
+        "ar": "B- often marks habitual actions. Bfi2 means I wake up. Replace bakkir with met2akhkhar to change early to late.",
         "fr": "Je me marks an action affecting yourself. In je me lève, keep the è open."
       },
       "phrases": [
         {
           "en": "I wake up early",
           "latin": "Bfi2 bakkir",
-          "fr": "Je me réveille tôt"
+          "fr": "Je me réveille tôt",
+          "example": {
+            "en": [
+              "I wake up",
+              "at six"
+            ],
+            "ar": [
+              "Bfi2",
+              "3al sette"
+            ],
+            "fr": [
+              "Je me réveille",
+              "à six heures"
+            ]
+          }
         },
         {
           "en": "I work from home",
           "latin": "Beshtoghel men el bet",
-          "fr": "Je travaille de chez moi"
+          "fr": "Je travaille de chez moi",
+          "example": {
+            "en": [
+              "I work",
+              "every day"
+            ],
+            "ar": [
+              "Beshtoghel",
+              "kel yom"
+            ],
+            "fr": [
+              "Je travaille",
+              "tous les jours"
+            ]
+          }
         },
         {
           "en": "I eat at noon",
           "latin": "Bekol 3al dohor",
-          "fr": "Je mange à midi"
+          "fr": "Je mange à midi",
+          "example": {
+            "en": [
+              "I eat",
+              "at home"
+            ],
+            "ar": [
+              "Bekol",
+              "bel bet"
+            ],
+            "fr": [
+              "Je mange",
+              "à la maison"
+            ]
+          }
         },
         {
           "en": "I sleep late",
           "latin": "Bnem met2akhkhar",
-          "fr": "Je me couche tard"
+          "fr": "Je me couche tard",
+          "example": {
+            "en": [
+              "I sleep",
+              "early"
+            ],
+            "ar": [
+              "Bnem",
+              "bakkir"
+            ],
+            "fr": [
+              "Je me couche",
+              "tôt"
+            ]
+          }
         }
       ]
     },
     {
       "title": "Making plans",
       "tips": {
-        "ar": "Ra7 before a verb points to the future. Keep 7 audible before the next word.",
+        "ar": "Ra7 signals the future. Use it before a verb. Bokra means tomorrow and el layle means tonight.",
         "fr": "Aller plus an infinitive gives a near future. In demain, let air resonate through the nose at the end."
       },
       "phrases": [
         {
           "en": "What are you doing tomorrow? (to a man)",
           "latin": "Shu 3am ta3mol bokra",
-          "fr": "Tu fais quoi demain ?"
+          "fr": "Tu fais quoi demain ?",
+          "example": {
+            "en": [
+              "What are you doing",
+              "tonight?"
+            ],
+            "ar": [
+              "Shu 3am ta3mol",
+              "el layle?"
+            ],
+            "fr": [
+              "Tu fais quoi",
+              "ce soir ?"
+            ]
+          }
         },
         {
           "en": "I’m going to go out",
           "latin": "Ra7 etla3",
-          "fr": "Je vais sortir"
+          "fr": "Je vais sortir",
+          "example": {
+            "en": [
+              "I’m going to",
+              "study"
+            ],
+            "ar": [
+              "Ra7",
+              "edros"
+            ],
+            "fr": [
+              "Je vais",
+              "étudier"
+            ]
+          }
         },
         {
           "en": "Let’s meet at six",
           "latin": "Khallina netla2a 3al sette",
-          "fr": "On se retrouve à six heures"
+          "fr": "On se retrouve à six heures",
+          "example": {
+            "en": [
+              "Let’s meet",
+              "tomorrow"
+            ],
+            "ar": [
+              "Khallina netla2a",
+              "bokra"
+            ],
+            "fr": [
+              "On se retrouve",
+              "demain"
+            ]
+          }
         },
         {
           "en": "See you tomorrow",
           "latin": "La bokra",
-          "fr": "À demain"
+          "fr": "À demain",
+          "example": {
+            "en": [
+              "See you",
+              "tonight"
+            ],
+            "ar": [
+              "La",
+              "el layle"
+            ],
+            "fr": [
+              "À",
+              "ce soir"
+            ]
+          }
         }
       ]
     },
@@ -242,22 +706,78 @@
         {
           "en": "I went to the market",
           "latin": "Re7et 3al sou2",
-          "fr": "Je suis allé au marché"
+          "fr": "Je suis allé au marché",
+          "example": {
+            "en": [
+              "I went",
+              "to Paris"
+            ],
+            "ar": [
+              "Re7et",
+              "3a Paris"
+            ],
+            "fr": [
+              "Je suis allé",
+              "à Paris"
+            ]
+          }
         },
         {
           "en": "I saw my friend",
           "latin": "Shefet rfi2e",
-          "fr": "J’ai vu mon ami"
+          "fr": "J’ai vu mon ami",
+          "example": {
+            "en": [
+              "I saw",
+              "my sister"
+            ],
+            "ar": [
+              "Shefet",
+              "ekhte"
+            ],
+            "fr": [
+              "J’ai vu",
+              "ma sœur"
+            ]
+          }
         },
         {
           "en": "We had lunch together",
           "latin": "Tghaddayna sawa",
-          "fr": "On a déjeuné ensemble"
+          "fr": "On a déjeuné ensemble",
+          "example": {
+            "en": [
+              "We had lunch",
+              "at home"
+            ],
+            "ar": [
+              "Tghaddayna",
+              "bel bet"
+            ],
+            "fr": [
+              "On a déjeuné",
+              "à la maison"
+            ]
+          }
         },
         {
           "en": "I got home late",
           "latin": "Rje3et 3al bet met2akhkhar",
-          "fr": "Je suis rentré tard"
+          "fr": "Je suis rentré tard",
+          "example": {
+            "en": [
+              "I came home",
+              "early"
+            ],
+            "ar": [
+              "Rje3et 3al bet",
+              "bakkir"
+            ],
+            "fr": [
+              "Je suis rentré",
+              "tôt"
+            ]
+          }
         }
       ]
     },
@@ -271,22 +791,78 @@
         {
           "en": "I didn’t understand",
           "latin": "Ma fhemet",
-          "fr": "Je n’ai pas compris"
+          "fr": "Je n’ai pas compris",
+          "example": {
+            "en": [
+              "I didn’t understand",
+              "the question"
+            ],
+            "ar": [
+              "Ma fhemet",
+              "el sou2al"
+            ],
+            "fr": [
+              "Je n’ai pas compris",
+              "la question"
+            ]
+          }
         },
         {
           "en": "Can you repeat that? (to a man)",
           "latin": "Fik t3id",
-          "fr": "Tu peux répéter ?"
+          "fr": "Tu peux répéter ?",
+          "example": {
+            "en": [
+              "Can you repeat",
+              "the word?"
+            ],
+            "ar": [
+              "Fik t3id",
+              "el kelme?"
+            ],
+            "fr": [
+              "Tu peux répéter",
+              "le mot ?"
+            ]
+          }
         },
         {
           "en": "A little slower",
           "latin": "Abta2 shway",
-          "fr": "Un peu plus lentement"
+          "fr": "Un peu plus lentement",
+          "example": {
+            "en": [
+              "Speak",
+              "more slowly"
+            ],
+            "ar": [
+              "E7ke",
+              "abta2"
+            ],
+            "fr": [
+              "Parle",
+              "plus lentement"
+            ]
+          }
         },
         {
           "en": "What does that mean?",
           "latin": "Shu ya3ne hayda",
-          "fr": "Ça veut dire quoi ?"
+          "fr": "Ça veut dire quoi ?",
+          "example": {
+            "en": [
+              "What does this mean?",
+              "I don’t understand."
+            ],
+            "ar": [
+              "Shu ya3ne hayda?",
+              "Ma fhemet."
+            ],
+            "fr": [
+              "Ça veut dire quoi ?",
+              "Je ne comprends pas."
+            ]
+          }
         }
       ]
     },
@@ -300,22 +876,78 @@
         {
           "en": "It was raining",
           "latin": "Ken 3am tshatte",
-          "fr": "Il pleuvait"
+          "fr": "Il pleuvait",
+          "example": {
+            "en": [
+              "It was raining",
+              "yesterday"
+            ],
+            "ar": [
+              "Ken 3am tshatte",
+              "mbere7"
+            ],
+            "fr": [
+              "Il pleuvait",
+              "hier"
+            ]
+          }
         },
         {
           "en": "Suddenly",
           "latin": "Faj2a",
-          "fr": "Tout à coup"
+          "fr": "Tout à coup",
+          "example": {
+            "en": [
+              "Suddenly",
+              "I heard a noise"
+            ],
+            "ar": [
+              "Faj2a",
+              "sme3et sot"
+            ],
+            "fr": [
+              "Tout à coup",
+              "j’ai entendu un bruit"
+            ]
+          }
         },
         {
           "en": "The power went out",
           "latin": "N2ata3et el kahraba",
-          "fr": "Le courant a été coupé"
+          "fr": "Le courant a été coupé",
+          "example": {
+            "en": [
+              "The power went out",
+              "at night"
+            ],
+            "ar": [
+              "N2ata3et el kahraba",
+              "bel layl"
+            ],
+            "fr": [
+              "Le courant a été coupé",
+              "la nuit"
+            ]
+          }
         },
         {
           "en": "Then we went out",
           "latin": "Ba3den tle3na",
-          "fr": "Ensuite on est sortis"
+          "fr": "Ensuite on est sortis",
+          "example": {
+            "en": [
+              "Then",
+              "we went home"
+            ],
+            "ar": [
+              "Ba3den",
+              "rje3na 3al bet"
+            ],
+            "fr": [
+              "Ensuite",
+              "on est rentrés"
+            ]
+          }
         }
       ]
     },
@@ -329,22 +961,78 @@
         {
           "en": "In my opinion",
           "latin": "Bi ra2ye",
-          "fr": "À mon avis"
+          "fr": "À mon avis",
+          "example": {
+            "en": [
+              "In my opinion",
+              "it’s important"
+            ],
+            "ar": [
+              "Bi ra2ye",
+              "hayda mohem"
+            ],
+            "fr": [
+              "À mon avis",
+              "c’est important"
+            ]
+          }
         },
         {
           "en": "I agree with you (to a man)",
           "latin": "Ana ma3ak",
-          "fr": "Je suis d’accord avec toi"
+          "fr": "Je suis d’accord avec toi",
+          "example": {
+            "en": [
+              "I agree with you",
+              "on this point"
+            ],
+            "ar": [
+              "Ana ma3ak",
+              "bhal no2ta"
+            ],
+            "fr": [
+              "Je suis d’accord avec toi",
+              "sur ce point"
+            ]
+          }
         },
         {
           "en": "It depends",
           "latin": "7asab",
-          "fr": "Ça dépend"
+          "fr": "Ça dépend",
+          "example": {
+            "en": [
+              "It depends",
+              "on the weather"
+            ],
+            "ar": [
+              "7asab",
+              "el ta2es"
+            ],
+            "fr": [
+              "Ça dépend",
+              "du temps"
+            ]
+          }
         },
         {
           "en": "I see things differently",
           "latin": "Bshouf el ossa gheir",
-          "fr": "Je vois les choses autrement"
+          "fr": "Je vois les choses autrement",
+          "example": {
+            "en": [
+              "I see things differently",
+              "now"
+            ],
+            "ar": [
+              "Bshouf el ossa gheir",
+              "halla2"
+            ],
+            "fr": [
+              "Je vois les choses autrement",
+              "maintenant"
+            ]
+          }
         }
       ]
     },
@@ -358,22 +1046,78 @@
         {
           "en": "If I had time",
           "latin": "Law 3ande wa2et",
-          "fr": "Si j’avais le temps"
+          "fr": "Si j’avais le temps",
+          "example": {
+            "en": [
+              "If I had time",
+              "I would travel"
+            ],
+            "ar": [
+              "Law 3ande wa2et",
+              "kent sefar"
+            ],
+            "fr": [
+              "Si j’avais le temps",
+              "je voyagerais"
+            ]
+          }
         },
         {
           "en": "I would travel more",
-          "latin": "Kent safart aktar",
-          "fr": "Je voyagerais davantage"
+          "latin": "Kent sefar aktar",
+          "fr": "Je voyagerais davantage",
+          "example": {
+            "en": [
+              "I would travel",
+              "with my family"
+            ],
+            "ar": [
+              "Kent sefar",
+              "ma3 3aylte"
+            ],
+            "fr": [
+              "Je voyagerais",
+              "avec ma famille"
+            ]
+          }
         },
         {
           "en": "If I were in your place",
           "latin": "Law ana ma7allak",
-          "fr": "Si j’étais à ta place"
+          "fr": "Si j’étais à ta place",
+          "example": {
+            "en": [
+              "If I were you",
+              "I would wait"
+            ],
+            "ar": [
+              "Law ana ma7allak",
+              "kent ntar"
+            ],
+            "fr": [
+              "Si j’étais à ta place",
+              "j’attendrais"
+            ]
+          }
         },
         {
           "en": "I would wait a little",
-          "latin": "Kent natart shway",
-          "fr": "J’attendrais un peu"
+          "latin": "Kent ntar shway",
+          "fr": "J’attendrais un peu",
+          "example": {
+            "en": [
+              "I would wait",
+              "until tomorrow"
+            ],
+            "ar": [
+              "Kent ntar",
+              "la bokra"
+            ],
+            "fr": [
+              "J’attendrais",
+              "jusqu’à demain"
+            ]
+          }
         }
       ]
     },
@@ -387,22 +1131,78 @@
         {
           "en": "You may be right",
           "latin": "Yimkin ma3ak 7a2",
-          "fr": "Tu as peut-être raison"
+          "fr": "Tu as peut-être raison",
+          "example": {
+            "en": [
+              "Maybe",
+              "you’re right"
+            ],
+            "ar": [
+              "Yimkin",
+              "ma3ak 7a2"
+            ],
+            "fr": [
+              "Peut-être",
+              "que tu as raison"
+            ]
+          }
         },
         {
           "en": "I see what you mean",
           "latin": "Fhemet asdak",
-          "fr": "Je vois ce que tu veux dire"
+          "fr": "Je vois ce que tu veux dire",
+          "example": {
+            "en": [
+              "I understand",
+              "your point of view"
+            ],
+            "ar": [
+              "Befham",
+              "wejhet nazarak"
+            ],
+            "fr": [
+              "Je comprends",
+              "ton point de vue"
+            ]
+          }
         },
         {
           "en": "But that’s not the point",
           "latin": "Bas mesh hayde el fekra",
-          "fr": "Mais ce n’est pas la question"
+          "fr": "Mais ce n’est pas la question",
+          "example": {
+            "en": [
+              "But",
+              "that’s not the point"
+            ],
+            "ar": [
+              "Bas",
+              "mesh hayde el fekra"
+            ],
+            "fr": [
+              "Mais",
+              "ce n’est pas la question"
+            ]
+          }
         },
         {
           "en": "Let’s think it over",
           "latin": "Khallina nfakker fiya",
-          "fr": "Prenons le temps d’y réfléchir"
+          "fr": "Prenons le temps d’y réfléchir",
+          "example": {
+            "en": [
+              "Let’s think about it",
+              "together"
+            ],
+            "ar": [
+              "Khallina nfakker fiya",
+              "sawa"
+            ],
+            "fr": [
+              "Réfléchissons-y",
+              "ensemble"
+            ]
+          }
         }
       ]
     },
@@ -410,28 +1210,84 @@
       "title": "Reading between the lines",
       "tips": {
         "ar": "Tone changes the meaning of eh akeed. Say it warmly, then skeptically, and compare.",
-        "fr": "Try each expression with sincere and skeptical intonation. Listen for the shift in pitch on sûr."
+        "fr": "Try the same sentence twice, first with a warm falling tone and then with a skeptical rise."
       },
       "phrases": [
         {
           "en": "Yes, of course",
           "latin": "Eh akeed",
-          "fr": "Oui bien sûr"
+          "fr": "Oui bien sûr",
+          "example": {
+            "en": [
+              "Of course",
+              "I can help"
+            ],
+            "ar": [
+              "Akeed",
+              "fine se3ed"
+            ],
+            "fr": [
+              "Bien sûr",
+              "je peux aider"
+            ]
+          }
         },
         {
           "en": "If you say so",
           "latin": "Eza enta hek bet2oul",
-          "fr": "Si tu le dis"
+          "fr": "Si tu le dis",
+          "example": {
+            "en": [
+              "If you say so",
+              "fine"
+            ],
+            "ar": [
+              "Eza enta hek bet2oul",
+              "tayyeb"
+            ],
+            "fr": [
+              "Si tu le dis",
+              "d’accord"
+            ]
+          }
         },
         {
           "en": "I have my doubts",
           "latin": "3ande shkouk",
-          "fr": "J’ai des doutes"
+          "fr": "J’ai des doutes",
+          "example": {
+            "en": [
+              "I still have",
+              "doubts"
+            ],
+            "ar": [
+              "Ba3ed 3ande",
+              "shkouk"
+            ],
+            "fr": [
+              "J’ai encore",
+              "des doutes"
+            ]
+          }
         },
         {
           "en": "We’ll see",
           "latin": "Mnshouf",
-          "fr": "On verra"
+          "fr": "On verra",
+          "example": {
+            "en": [
+              "We’ll see",
+              "tomorrow"
+            ],
+            "ar": [
+              "Mnshouf",
+              "bokra"
+            ],
+            "fr": [
+              "On verra",
+              "demain"
+            ]
+          }
         }
       ]
     },
@@ -439,28 +1295,84 @@
       "title": "Conversational rhythm",
       "tips": {
         "ar": "Ya3ne helps hold the floor. Say it without pausing between ya and 3ne. Record a short retelling.",
-        "fr": "Use enfin to reformulate. Let the two syllables flow together. Practice these as bridges between thoughts."
+        "fr": "Je veux dire lets you rephrase. Follow it with a short pause and a clearer version of your idea."
       },
       "phrases": [
         {
           "en": "I mean",
           "latin": "Ya3ne",
-          "fr": "Je veux dire"
+          "fr": "Je veux dire",
+          "example": {
+            "en": [
+              "I mean",
+              "it’s possible"
+            ],
+            "ar": [
+              "Ya3ne",
+              "momken"
+            ],
+            "fr": [
+              "Je veux dire",
+              "c’est possible"
+            ]
+          }
         },
         {
           "en": "Anyway",
           "latin": "3a kel 7al",
-          "fr": "De toute façon"
+          "fr": "De toute façon",
+          "example": {
+            "en": [
+              "Anyway",
+              "I’m leaving"
+            ],
+            "ar": [
+              "3a kel 7al",
+              "ra7 fell"
+            ],
+            "fr": [
+              "De toute façon",
+              "je pars"
+            ]
+          }
         },
         {
           "en": "By the way",
           "latin": "3a sire",
-          "fr": "Au fait"
+          "fr": "Au fait",
+          "example": {
+            "en": [
+              "By the way",
+              "where is Sam?"
+            ],
+            "ar": [
+              "3a sire",
+              "wen Sam?"
+            ],
+            "fr": [
+              "Au fait",
+              "où est Sam ?"
+            ]
+          }
         },
         {
           "en": "Long story short",
           "latin": "Bel mokhtasar",
-          "fr": "Bref"
+          "fr": "Bref",
+          "example": {
+            "en": [
+              "In short",
+              "we agreed"
+            ],
+            "ar": [
+              "Bel mokhtasar",
+              "ttafa2na"
+            ],
+            "fr": [
+              "Bref",
+              "on s’est mis d’accord"
+            ]
+          }
         }
       ]
     },
@@ -474,51 +1386,1187 @@
         {
           "en": "Don’t worry (to a man)",
           "latin": "Ma tekol hamm",
-          "fr": "Ne t’en fais pas"
+          "fr": "Ne t’en fais pas",
+          "example": {
+            "en": [
+              "Don’t worry",
+              "I’m here"
+            ],
+            "ar": [
+              "Ma tekol hamm",
+              "ana hon"
+            ],
+            "fr": [
+              "Ne t’en fais pas",
+              "je suis là"
+            ]
+          }
         },
         {
           "en": "Forget it",
           "latin": "Nsa el ossa",
-          "fr": "Laisse tomber"
+          "fr": "Laisse tomber",
+          "example": {
+            "en": [
+              "Forget it",
+              "it’s fine"
+            ],
+            "ar": [
+              "Nsa el ossa",
+              "ma fi shi"
+            ],
+            "fr": [
+              "Laisse tomber",
+              "ça va"
+            ]
+          }
         },
         {
           "en": "It’s worth it",
           "latin": "Btestahel",
-          "fr": "Ça vaut le coup"
+          "fr": "Ça vaut le coup",
+          "example": {
+            "en": [
+              "It’s expensive",
+              "but worth it"
+            ],
+            "ar": [
+              "Ghale",
+              "bas byestahel"
+            ],
+            "fr": [
+              "C’est cher",
+              "mais ça vaut le coup"
+            ]
+          }
         },
         {
           "en": "Between you and me",
           "latin": "Bayne w baynak",
-          "fr": "Entre nous"
+          "fr": "Entre nous",
+          "example": {
+            "en": [
+              "Between us",
+              "I have doubts"
+            ],
+            "ar": [
+              "Bayne w baynak",
+              "3ande shkouk"
+            ],
+            "fr": [
+              "Entre nous",
+              "j’ai des doutes"
+            ]
+          }
         }
       ]
     },
     {
       "title": "Nuance & persuasion",
       "tips": {
-        "ar": "Emphasize bass to narrow a claim. Give a one-minute argument and then argue the opposite side.",
+        "ar": "Ma3 hek introduces a counterpoint. Emphasize mesh to reject an oversimplification. Give a short argument and then argue the other side.",
         "fr": "Use cela dit to concede a point. Practice shifting from casual ça to formal cela without breaking rhythm."
       },
       "phrases": [
         {
           "en": "That said",
           "latin": "Ma3 hek",
-          "fr": "Cela dit"
+          "fr": "Cela dit",
+          "example": {
+            "en": [
+              "That said",
+              "it’s possible"
+            ],
+            "ar": [
+              "Ma3 hek",
+              "momken"
+            ],
+            "fr": [
+              "Cela dit",
+              "c’est possible"
+            ]
+          }
         },
         {
           "en": "It’s not that simple",
           "latin": "Mesh hal2ad basita",
-          "fr": "Ce n’est pas si simple"
+          "fr": "Ce n’est pas si simple",
+          "example": {
+            "en": [
+              "It’s not",
+              "that simple"
+            ],
+            "ar": [
+              "Mesh",
+              "hal2ad basita"
+            ],
+            "fr": [
+              "Ce n’est pas",
+              "si simple"
+            ]
+          }
         },
         {
           "en": "That’s exactly the point",
           "latin": "Hayde hiyye el fekra",
-          "fr": "C’est justement ça"
+          "fr": "C’est justement ça",
+          "example": {
+            "en": [
+              "That’s exactly the point",
+              "thank you"
+            ],
+            "ar": [
+              "Hayde hiyye el fekra",
+              "shukran"
+            ],
+            "fr": [
+              "C’est justement ça",
+              "merci"
+            ]
+          }
         },
         {
           "en": "Let’s leave it there",
           "latin": "Khallina nwa22ef hon",
-          "fr": "Restons-en là"
+          "fr": "Restons-en là",
+          "example": {
+            "en": [
+              "Let’s leave it there",
+              "for today"
+            ],
+            "ar": [
+              "Khallina nwa22ef hon",
+              "la lyom"
+            ],
+            "fr": [
+              "Restons-en là",
+              "pour aujourd’hui"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "My first sentences",
+      "tips": {
+        "ar": "Put the person first. Ana means I. No present-tense am is needed before a name, origin or location.",
+        "fr": "Keep the verb in the sentence. Je suis means I am. Use de for origin and à for a city where you are."
+      },
+      "phrases": [
+        {
+          "en": "I am Maya",
+          "latin": "Ana Maya",
+          "fr": "Je suis Maya",
+          "example": {
+            "en": [
+              "I am",
+              "Alex"
+            ],
+            "ar": [
+              "Ana",
+              "Alex"
+            ],
+            "fr": [
+              "Je suis",
+              "Alex"
+            ]
+          }
+        },
+        {
+          "en": "I am from Beirut",
+          "latin": "Ana men Beirut",
+          "fr": "Je suis de Beyrouth",
+          "example": {
+            "en": [
+              "I am from",
+              "Paris"
+            ],
+            "ar": [
+              "Ana men",
+              "Paris"
+            ],
+            "fr": [
+              "Je suis de",
+              "Paris"
+            ]
+          }
+        },
+        {
+          "en": "I am in Paris",
+          "latin": "Ana bi Paris",
+          "fr": "Je suis à Paris",
+          "example": {
+            "en": [
+              "I am in",
+              "Beirut"
+            ],
+            "ar": [
+              "Ana bi",
+              "Beirut"
+            ],
+            "fr": [
+              "Je suis à",
+              "Beyrouth"
+            ]
+          }
+        },
+        {
+          "en": "I speak French",
+          "latin": "Ana be7ke fransewe",
+          "fr": "Je parle français",
+          "example": {
+            "en": [
+              "I speak",
+              "Arabic"
+            ],
+            "ar": [
+              "Ana be7ke",
+              "3arabe"
+            ],
+            "fr": [
+              "Je parle",
+              "arabe"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Names, partners & pronouns",
+      "tips": {
+        "ar": "Use a person’s name when unsure about gendered endings. Ne7na means we. Let each person choose how they want to be addressed.",
+        "fr": "Ma and mon agree with the noun. Ma copine can mean my girlfriend or a friend. Follow the words someone uses for their partner."
+      },
+      "phrases": [
+        {
+          "en": "My girlfriend is here",
+          "latin": "7abibte hon",
+          "fr": "Ma copine est ici",
+          "example": {
+            "en": [
+              "My girlfriend",
+              "speaks French"
+            ],
+            "ar": [
+              "7abibte",
+              "bte7ke fransewe"
+            ],
+            "fr": [
+              "Ma copine",
+              "parle français"
+            ]
+          }
+        },
+        {
+          "en": "My boyfriend is here",
+          "latin": "7abibe hon",
+          "fr": "Mon copain est ici",
+          "example": {
+            "en": [
+              "My boyfriend",
+              "speaks Arabic"
+            ],
+            "ar": [
+              "7abibe",
+              "bye7ke 3arabe"
+            ],
+            "fr": [
+              "Mon copain",
+              "parle arabe"
+            ]
+          }
+        },
+        {
+          "en": "We are a couple",
+          "latin": "Ne7na sawa",
+          "fr": "On est en couple",
+          "example": {
+            "en": [
+              "We",
+              "live together"
+            ],
+            "ar": [
+              "Ne7na",
+              "mne3ish sawa"
+            ],
+            "fr": [
+              "On",
+              "habite ensemble"
+            ]
+          }
+        },
+        {
+          "en": "My name is Alex",
+          "latin": "Esme Alex",
+          "fr": "Je m’appelle Alex",
+          "example": {
+            "en": [
+              "My name is",
+              "Jo"
+            ],
+            "ar": [
+              "Esme",
+              "Jo"
+            ],
+            "fr": [
+              "Je m’appelle",
+              "Jo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Zodiac signs & birthdays",
+      "tips": {
+        "ar": "Burj means sign. Burje means my sign. The form burjak or burjik addresses the other person. Use the zodiac table to substitute any sign.",
+        "fr": "Quel agrees with masculine signe. In casual speech use Tu es followed by a sign, without an article."
+      },
+      "phrases": [
+        {
+          "en": "What’s your sign? (masculine address in Lebanese)",
+          "latin": "Shu burjak",
+          "fr": "Quel est ton signe ?",
+          "example": {
+            "en": [
+              "What is",
+              "your sign?"
+            ],
+            "ar": [
+              "Shu",
+              "burjik?"
+            ],
+            "fr": [
+              "Quel est",
+              "ton signe ?"
+            ]
+          },
+          "notes": {
+            "ar": "Shu means what. Burjak is masculine address and burjik is feminine. Ask privately if you are unsure how to address someone.",
+            "fr": "Quel est ton signe ? is informal. Replace ton with votre for a polite question."
+          }
+        },
+        {
+          "en": "I’m a Leo",
+          "latin": "Burje el asad",
+          "fr": "Je suis Lion",
+          "example": {
+            "en": [
+              "I’m",
+              "an Aries"
+            ],
+            "ar": [
+              "Burje",
+              "el 7amal"
+            ],
+            "fr": [
+              "Je suis",
+              "Bélier"
+            ]
+          }
+        },
+        {
+          "en": "I’m a Libra",
+          "latin": "Burje el mizan",
+          "fr": "Je suis Balance",
+          "example": {
+            "en": [
+              "I’m",
+              "a Scorpio"
+            ],
+            "ar": [
+              "Burje",
+              "el 3a2rab"
+            ],
+            "fr": [
+              "Je suis",
+              "Scorpion"
+            ]
+          }
+        },
+        {
+          "en": "When is your birthday? (feminine address in Lebanese)",
+          "latin": "Emta 3id miladik",
+          "fr": "C’est quand ton anniversaire ?",
+          "example": {
+            "en": [
+              "My birthday",
+              "is tomorrow"
+            ],
+            "ar": [
+              "3id milede",
+              "bokra"
+            ],
+            "fr": [
+              "Mon anniversaire",
+              "est demain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Coming out in your own words",
+      "tips": {
+        "ar": "Ya Allah can express surprise, relief or excitement. Many Lebanese speakers mix English labels with Lebanese grammar. Ana plus a label needs no am. Mesliyye is another word for lesbian. Use the label that feels right.",
+        "fr": "Mon Dieu can sound dramatic. With friends, Oh là là or a surprised Mais… can work too. Use je suis plus an adjective without an article. Coming out is always optional."
+      },
+      "phrases": [
+        {
+          "en": "OMG, I’m a lesbian!",
+          "latin": "Ya Allah, ana lesbian!",
+          "fr": "Oh mon Dieu, je suis lesbienne !",
+          "example": {
+            "en": [
+              "I’m",
+              "a lesbian"
+            ],
+            "ar": [
+              "Ana",
+              "lesbian"
+            ],
+            "fr": [
+              "Je suis",
+              "lesbienne"
+            ]
+          }
+        },
+        {
+          "en": "I’m gay",
+          "latin": "Ana gay",
+          "fr": "Je suis gay",
+          "example": {
+            "en": [
+              "I’m gay",
+              "too"
+            ],
+            "ar": [
+              "Ana gay",
+              "kamen"
+            ],
+            "fr": [
+              "Je suis gay",
+              "aussi"
+            ]
+          }
+        },
+        {
+          "en": "I’m bisexual",
+          "latin": "Ana bi",
+          "fr": "Je suis bi",
+          "example": {
+            "en": [
+              "I’m bisexual",
+              "too"
+            ],
+            "ar": [
+              "Ana bi",
+              "kamen"
+            ],
+            "fr": [
+              "Je suis bi",
+              "aussi"
+            ]
+          }
+        },
+        {
+          "en": "I’m queer",
+          "latin": "Ana queer",
+          "fr": "Je suis queer",
+          "example": {
+            "en": [
+              "I’m queer",
+              "too"
+            ],
+            "ar": [
+              "Ana queer",
+              "kamen"
+            ],
+            "fr": [
+              "Je suis queer",
+              "aussi"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Attraction & asking someone out",
+      "tips": {
+        "ar": "Enta is a masculine you and ente is feminine. A rising tone can turn a statement into a question. Ask privately and leave room to decline. Asking someone out doesn’t require asking for their identity.",
+        "fr": "Tu es becomes t’es in casual speech. Ask about attraction only when it fits the conversation. Ça te dit… ? is an easy way to invite someone without asking them to label themselves."
+      },
+      "phrases": [
+        {
+          "en": "Are you gay? (casual, masculine address in Lebanese)",
+          "latin": "Enta gay?",
+          "fr": "T’es gay ?",
+          "example": {
+            "en": [
+              "Are you",
+              "gay too? (feminine address)"
+            ],
+            "ar": [
+              "Ente",
+              "kamen gay?"
+            ],
+            "fr": [
+              "T’es",
+              "gay aussi ?"
+            ]
+          }
+        },
+        {
+          "en": "Are you into women? (feminine address)",
+          "latin": "Bye3jbouk el banet?",
+          "fr": "Les femmes te plaisent ?",
+          "example": {
+            "en": [
+              "I like",
+              "women"
+            ],
+            "ar": [
+              "Bye3jboune",
+              "el banet"
+            ],
+            "fr": [
+              "J’aime",
+              "les femmes"
+            ]
+          }
+        },
+        {
+          "en": "I have a crush on you (feminine address)",
+          "latin": "3ande crush 3layke",
+          "fr": "J’ai un faible pour toi",
+          "example": {
+            "en": [
+              "I have a crush",
+              "on her"
+            ],
+            "ar": [
+              "3ande crush",
+              "3layha"
+            ],
+            "fr": [
+              "J’ai un faible",
+              "pour elle"
+            ]
+          }
+        },
+        {
+          "en": "Want to go out together?",
+          "latin": "Shu ra2yak netla3 sawa?",
+          "fr": "Ça te dit de sortir ensemble ?",
+          "example": {
+            "en": [
+              "Let’s go out",
+              "tonight"
+            ],
+            "ar": [
+              "Khallina netla3",
+              "el layle"
+            ],
+            "fr": [
+              "On sort",
+              "ce soir"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Trans men & trans women",
+      "tips": {
+        "ar": "Trans is common in code-switched conversation. Zalame means man and mara means woman. For more formal phrasing you may hear 3aber jandariyyan or 3abra jandariyyan. Mention someone’s trans identity only with permission.",
+        "fr": "Trans follows the noun and stays the same in un homme trans and une femme trans. Use someone’s actual name and pronouns. Nobody owes an explanation of their body or history."
+      },
+      "phrases": [
+        {
+          "en": "A trans man",
+          "latin": "Zalame trans",
+          "fr": "Un homme trans",
+          "example": {
+            "en": [
+              "I’m",
+              "a trans man"
+            ],
+            "ar": [
+              "Ana",
+              "zalame trans"
+            ],
+            "fr": [
+              "Je suis",
+              "un homme trans"
+            ]
+          }
+        },
+        {
+          "en": "A trans woman",
+          "latin": "Mara trans",
+          "fr": "Une femme trans",
+          "example": {
+            "en": [
+              "I’m",
+              "a trans woman"
+            ],
+            "ar": [
+              "Ana",
+              "mara trans"
+            ],
+            "fr": [
+              "Je suis",
+              "une femme trans"
+            ]
+          }
+        },
+        {
+          "en": "He’s a trans man",
+          "latin": "Howwe zalame trans",
+          "fr": "C’est un homme trans",
+          "example": {
+            "en": [
+              "His name",
+              "is Karim"
+            ],
+            "ar": [
+              "Esmo",
+              "Karim"
+            ],
+            "fr": [
+              "Son prénom",
+              "est Karim"
+            ]
+          }
+        },
+        {
+          "en": "She’s a trans woman",
+          "latin": "Hiyye mara trans",
+          "fr": "C’est une femme trans",
+          "example": {
+            "en": [
+              "Her name",
+              "is Nour"
+            ],
+            "ar": [
+              "Esma",
+              "Nour"
+            ],
+            "fr": [
+              "Son prénom",
+              "est Nour"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nonbinary identities & pronouns",
+      "tips": {
+        "ar": "Lebanese has no single neutral form everyone uses. Some people mix languages, alternate endings or prefer a name. Ask what works. Using a name can avoid a gendered pronoun.",
+        "fr": "Iel is a pronoun some people use. Ask about agreement too. Someone who uses iel may prefer masculine, feminine, mixed or neutral wording. A name is another option."
+      },
+      "phrases": [
+        {
+          "en": "I’m nonbinary",
+          "latin": "Ana non-binary",
+          "fr": "Je suis non-binaire",
+          "example": {
+            "en": [
+              "My name is",
+              "Nour"
+            ],
+            "ar": [
+              "Esme",
+              "Nour"
+            ],
+            "fr": [
+              "Je m’appelle",
+              "Nour"
+            ]
+          }
+        },
+        {
+          "en": "Which pronouns do you use? (feminine address in Lebanese)",
+          "latin": "Ayya pronouns btosta3mle?",
+          "fr": "Quels pronoms tu utilises ?",
+          "example": {
+            "en": [
+              "I use",
+              "she and he"
+            ],
+            "ar": [
+              "Besta3mel",
+              "she w he"
+            ],
+            "fr": [
+              "J’utilise",
+              "elle et il"
+            ]
+          }
+        },
+        {
+          "en": "I use they/them in English",
+          "latin": "Besta3mel they w them bel englize",
+          "fr": "J’utilise they et them en anglais",
+          "example": {
+            "en": [
+              "I use",
+              "my name"
+            ],
+            "ar": [
+              "Besta3mel",
+              "esme"
+            ],
+            "fr": [
+              "J’utilise",
+              "mon prénom"
+            ]
+          }
+        },
+        {
+          "en": "Just use my name (masculine address)",
+          "latin": "Sta3mel esme bas",
+          "fr": "Utilise juste mon prénom",
+          "example": {
+            "en": [
+              "My name",
+              "is Alex"
+            ],
+            "ar": [
+              "Esme",
+              "Alex"
+            ],
+            "fr": [
+              "Mon prénom",
+              "est Alex"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Engagements & weddings",
+      "tips": {
+        "ar": "Henne means they for a group. Ra7 plus a verb points forward. The plural ending -o in yetjawwazo tells you more than one person is involved. Use the couple’s own terms.",
+        "fr": "Elles refers to a group using feminine forms. Ils is also used for mixed groups. Names plus vont se marier avoid choosing a pronoun. Ma femme and mon mari mean my wife and my husband."
+      },
+      "phrases": [
+        {
+          "en": "They’re getting married! (two women in French)",
+          "latin": "Henne ra7 yetjawwazo!",
+          "fr": "Elles vont se marier !",
+          "example": {
+            "en": [
+              "They’re getting married",
+              "tomorrow (two men)"
+            ],
+            "ar": [
+              "Henne ra7 yetjawwazo",
+              "bokra"
+            ],
+            "fr": [
+              "Ils vont se marier",
+              "demain"
+            ]
+          }
+        },
+        {
+          "en": "She’s my wife",
+          "latin": "Hiyye marte",
+          "fr": "C’est ma femme",
+          "example": {
+            "en": [
+              "My wife",
+              "is here"
+            ],
+            "ar": [
+              "Marte",
+              "hon"
+            ],
+            "fr": [
+              "Ma femme",
+              "est ici"
+            ]
+          }
+        },
+        {
+          "en": "He’s my husband",
+          "latin": "Howwe jawze",
+          "fr": "C’est mon mari",
+          "example": {
+            "en": [
+              "My husband",
+              "is here"
+            ],
+            "ar": [
+              "Jawze",
+              "hon"
+            ],
+            "fr": [
+              "Mon mari",
+              "est ici"
+            ]
+          }
+        },
+        {
+          "en": "Congratulations to you both!",
+          "latin": "Mabrouk la elkon tnen!",
+          "fr": "Félicitations à vous deux !",
+          "example": {
+            "en": [
+              "Our wedding",
+              "is tomorrow"
+            ],
+            "ar": [
+              "3ersna",
+              "bokra"
+            ],
+            "fr": [
+              "Notre mariage",
+              "est demain"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Privacy & showing support",
+      "tips": {
+        "ar": "Khalle means keep or let. Baynetna means between us. A request for privacy applies even with family and mutual friends. Practice the response as carefully as the question.",
+        "fr": "Garde ça pour toi asks for discretion. Faire son coming out means to come out. Let the speaker decide whether anyone else can know."
+      },
+      "phrases": [
+        {
+          "en": "Can I tell you something? (feminine address)",
+          "latin": "Fine ellik shi?",
+          "fr": "Je peux te dire quelque chose ?",
+          "example": {
+            "en": [
+              "I want",
+              "to tell you something"
+            ],
+            "ar": [
+              "Badde",
+              "ellik shi"
+            ],
+            "fr": [
+              "Je veux",
+              "te dire quelque chose"
+            ]
+          }
+        },
+        {
+          "en": "Keep this between us",
+          "latin": "Khallina nkhalli hal shi baynetna",
+          "fr": "Que ça reste entre nous",
+          "example": {
+            "en": [
+              "This stays",
+              "between us"
+            ],
+            "ar": [
+              "Hayda byeb2a",
+              "baynetna"
+            ],
+            "fr": [
+              "Ça reste",
+              "entre nous"
+            ]
+          }
+        },
+        {
+          "en": "I won’t tell anyone",
+          "latin": "Ma ra7 ell la 7ada",
+          "fr": "Je ne le dirai à personne",
+          "example": {
+            "en": [
+              "I promise",
+              "I won’t tell"
+            ],
+            "ar": [
+              "Bwa3dik",
+              "ma ra7 ell"
+            ],
+            "fr": [
+              "Je te promets",
+              "de ne rien dire"
+            ]
+          }
+        },
+        {
+          "en": "I’m here for you (feminine address)",
+          "latin": "Ana 7addik",
+          "fr": "Je suis là pour toi",
+          "example": {
+            "en": [
+              "I’m here",
+              "if you need me"
+            ],
+            "ar": [
+              "Ana hon",
+              "eza 7tajtine"
+            ],
+            "fr": [
+              "Je suis là",
+              "si tu as besoin de moi"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Transition & boundaries",
+      "tips": {
+        "ar": "3am marks an action in progress. Transition can be social, legal or medical, and the word means different things to different people. A correction can be brief and kind.",
+        "fr": "En transition describes a process. Use prénom for a first name. Je préfère plus an infinitive sets a boundary without giving a reason."
+      },
+      "phrases": [
+        {
+          "en": "I’m transitioning",
+          "latin": "Ana 3am e3mol transition",
+          "fr": "Je suis en transition",
+          "example": {
+            "en": [
+              "I’m changing",
+              "my name"
+            ],
+            "ar": [
+              "3am ghayyer",
+              "esme"
+            ],
+            "fr": [
+              "Je change",
+              "de prénom"
+            ]
+          }
+        },
+        {
+          "en": "That’s my old name",
+          "latin": "Hayda esme el adim",
+          "fr": "C’est mon ancien prénom",
+          "example": {
+            "en": [
+              "My name",
+              "is Sam"
+            ],
+            "ar": [
+              "Esme",
+              "Sam"
+            ],
+            "fr": [
+              "Mon prénom",
+              "est Sam"
+            ]
+          }
+        },
+        {
+          "en": "That’s personal",
+          "latin": "Hayda shi shakhse",
+          "fr": "C’est personnel",
+          "example": {
+            "en": [
+              "That question",
+              "is personal"
+            ],
+            "ar": [
+              "Hal sou2al",
+              "shakhse"
+            ],
+            "fr": [
+              "Cette question",
+              "est personnelle"
+            ]
+          }
+        },
+        {
+          "en": "I’d rather not talk about it",
+          "latin": "Bfaddel ma e7ke bel mawdu3",
+          "fr": "Je préfère ne pas en parler",
+          "example": {
+            "en": [
+              "I prefer",
+              "to wait"
+            ],
+            "ar": [
+              "Bfaddel",
+              "entor"
+            ],
+            "fr": [
+              "Je préfère",
+              "attendre"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Consent & feelings",
+      "tips": {
+        "ar": "Fine means can I. Ma badde means I don’t want to. A clear no needs no reason. These examples use feminine address where the ending changes.",
+        "fr": "Je peux… ? asks permission. On peut… ? proposes something together. In casual speech you may hear je veux pas for je ne veux pas."
+      },
+      "phrases": [
+        {
+          "en": "Can I kiss you?",
+          "latin": "Fine bousik?",
+          "fr": "Je peux t’embrasser ?",
+          "example": {
+            "en": [
+              "Can I",
+              "hold your hand?"
+            ],
+            "ar": [
+              "Fine",
+              "emsok idik?"
+            ],
+            "fr": [
+              "Je peux",
+              "te prendre la main ?"
+            ]
+          }
+        },
+        {
+          "en": "I’d like to take it slowly",
+          "latin": "Badde nemshe shway shway",
+          "fr": "J’aimerais y aller doucement",
+          "example": {
+            "en": [
+              "Let’s take",
+              "our time"
+            ],
+            "ar": [
+              "Khallina nekhod",
+              "wa2etna"
+            ],
+            "fr": [
+              "Prenons",
+              "notre temps"
+            ]
+          }
+        },
+        {
+          "en": "No, I don’t want to",
+          "latin": "La2, ma badde",
+          "fr": "Non, je ne veux pas",
+          "example": {
+            "en": [
+              "No",
+              "thank you"
+            ],
+            "ar": [
+              "La2",
+              "shukran"
+            ],
+            "fr": [
+              "Non",
+              "merci"
+            ]
+          }
+        },
+        {
+          "en": "Of course, no problem",
+          "latin": "Akeed, ma fi meshkle",
+          "fr": "Bien sûr, pas de souci",
+          "example": {
+            "en": [
+              "We can",
+              "stop here"
+            ],
+            "ar": [
+              "Fina",
+              "nwa22ef hon"
+            ],
+            "fr": [
+              "On peut",
+              "s’arrêter là"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pride, community & belonging",
+      "tips": {
+        "ar": "English labels such as ace, pan and Pride are common options in mixed-language conversation. Ace describes asexuality. Romantic and sexual attraction can differ. Avoid guessing a person’s label.",
+        "fr": "La marche des fiertés is a Pride march. Les personnes LGBTQ+ is a broad way to refer to LGBTQ+ people. Asexuel and asexuelle sound alike. Pan is a casual short form of pansexuel or pansexuelle."
+      },
+      "phrases": [
+        {
+          "en": "I’m asexual",
+          "latin": "Ana ace",
+          "fr": "Je suis asexuelle",
+          "example": {
+            "en": [
+              "I’m asexual",
+              "too"
+            ],
+            "ar": [
+              "Ana ace",
+              "kamen"
+            ],
+            "fr": [
+              "Je suis asexuelle",
+              "aussi"
+            ]
+          }
+        },
+        {
+          "en": "I’m pansexual",
+          "latin": "Ana pan",
+          "fr": "Je suis pan",
+          "example": {
+            "en": [
+              "I’m pansexual",
+              "too"
+            ],
+            "ar": [
+              "Ana pan",
+              "kamen"
+            ],
+            "fr": [
+              "Je suis pan",
+              "aussi"
+            ]
+          }
+        },
+        {
+          "en": "We’re going to Pride",
+          "latin": "Ray7in 3al Pride",
+          "fr": "On va à la marche des fiertés",
+          "example": {
+            "en": [
+              "We’re going",
+              "together"
+            ],
+            "ar": [
+              "Ray7in",
+              "sawa"
+            ],
+            "fr": [
+              "On y va",
+              "ensemble"
+            ]
+          }
+        },
+        {
+          "en": "I feel at home here",
+          "latin": "B7ess 7ale bi bayte hon",
+          "fr": "Je me sens chez moi ici",
+          "example": {
+            "en": [
+              "I feel",
+              "safe here"
+            ],
+            "ar": [
+              "B7ess",
+              "bel amen hon"
+            ],
+            "fr": [
+              "Je me sens",
+              "en sécurité ici"
+            ]
+          }
         }
       ]
     }

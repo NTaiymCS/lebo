@@ -25,6 +25,7 @@ app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1
 
 
 class Progress(BaseModel):
+    courseVersion: int = 0
     current: int = Field(default=0, ge=0, lt=len(course["lessons"]))
     steps: dict[str, int] = {}
     completed: list[int] = []
@@ -100,7 +101,7 @@ def feedback(language, index, transcript):
     if normalize(target) == normalize(transcript):
         return {"match": True, "message": "Whisper recognized the phrase."}
 
-    tip = course["lessons"][index // 4]["tips"][language]
+    tip = phrase.get("notes", {}).get(language) or course["lessons"][index // 4]["tips"][language]
     if language == "fr":
         message = f'Heard “{transcript}”. Try “{target}”. {tip}'
     else:
