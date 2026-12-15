@@ -28,6 +28,7 @@ class Progress(BaseModel):
     courseVersion: int = 0
     current: int = Field(default=0, ge=0, lt=len(course["lessons"]))
     steps: dict[str, int] = {}
+    recent: list[int] = []
     completed: list[int] = []
     saved: list[int] = []
     recall: dict[str, list[str]] = {}

@@ -3,7 +3,7 @@ const chapters = [
   ['First conversations', 0, 1, 18, 2],
   ['People & relationships', 3, 19, 20],
   ['Everyday life', 4, 5, 6, 7, 8, 9],
-  ['Queer conversations', 21, 22, 23, 24, 25, 26, 27, 28, 29],
+  ['Inclusive', 21, 22, 23, 24, 25, 26, 27, 28, 29],
   ['Stories & opinions', 10, 11, 12, 13],
   ['Tone, idioms & nuance', 14, 15, 16, 17]
 ];
@@ -437,9 +437,9 @@ function tokens(text) {
   return mixed;
 }
 
-function queerGuide() {
+function inclusiveGuide() {
   const ar = lang === 'ar';
-  main.innerHTML = `<small>${labels[lang]} · Community</small><h1>Queer conversations</h1>
+  main.innerHTML = `<small>${labels[lang]} · Community</small><h1>Inclusive</h1>
     <p>Practice with fictional characters or your own words. You never have to share personal details. Ask before discussing someone’s identity with others.</p>
     <div class="page"><h3>${ar ? 'Ya Allah, ana lesbian!' : 'Oh mon Dieu, je suis lesbienne !'}</h3>
     <p>OMG, I’m a lesbian! · ${ar ? 'This mixes Lebanese and English. You can also say Ana mesliyye. In a text, OMG, ana lesbian! works too.' : 'With friends you might also say Mais en fait, je suis lesbienne ! when something suddenly clicks.'}</p>

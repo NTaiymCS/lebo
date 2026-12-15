@@ -52,6 +52,31 @@ function leave() {
   window.speechSynthesis?.cancel();
 }
 
+// Keep unfinished lessons in the order they were studied. Opening a preview
+// or an independent drill must not replace a saved card.
+function restoreLesson() {
+  const unfinished = order.filter(id => Number.isInteger(progress.steps[id]) && progress.steps[id] >= 0);
+  const previous = progress.recent || [];
+  const candidates = [...previous, progress.current, ...unfinished];
+  progress.recent = [...new Set(candidates)].filter(id => unfinished.includes(id));
+  progress.current = progress.recent[0] ?? order.find(id => !progress.completed.includes(id))
+    ?? progress.completed.at(-1) ?? order[0];
+}
+
+function rememberCard(step) {
+  const {unit, mode} = session;
+  if (mode !== null) return;
+  progress.steps[unit] = step;
+  progress.recent = [unit, ...progress.recent.filter(id => id !== unit)];
+  progress.current = unit;
+  save();
+}
+
+function exitLesson() {
+  rememberCard(session.step + (session.paused ? 1 : 0));
+  render();
+}
+
 async function switchLanguage() {
   leave();
   language.disabled = true;
@@ -68,8 +93,9 @@ async function switchLanguage() {
       // The previous lessons had only sixteen steps. Keep old bookmarks and recall.
       progress.steps = {};
       progress.courseVersion = 2;
-      save();
     }
+    restoreLesson();
+    save();
     localStorage.setItem('lebo-language', lang);
     render();
   } catch (error) {
@@ -157,7 +183,7 @@ function notebook() {
       <h2>${lessons[current].title}</h2>
       <p>15 min study &nbsp; · &nbsp; 15 min practice</p>
       <button class="primary" onclick="start(${current})">
-        ${progress.steps[current] ? 'Resume lesson' : progress.completed.includes(current) ? 'Review lesson' : 'Start lesson'} <span>→</span></button></div>
+        ${progress.steps[current] !== undefined ? 'Resume lesson' : progress.completed.includes(current) ? 'Review lesson' : 'Start lesson'} <span>→</span></button></div>
       ${cityWindow()}</div>
       <div class="journal"><div class="spread"><h2>Study log</h2><small>7 days</small></div>
         <p><b>${minutes} min</b> today</p>
@@ -223,6 +249,7 @@ function saveLabel(i) {
 }
 
 function bookmark(i, button) {
+  if (session) rememberCard(session.step);
   if (progress.saved.includes(i)) progress.saved = progress.saved.filter(id => id !== i);
   else progress.saved.push(i);
   button.textContent = saveLabel(i);
@@ -232,7 +259,7 @@ function bookmark(i, button) {
 
 function render() {
   leave();
-  const hash = location.hash || '#home';
+  const hash = location.hash === '#queer' ? '#inclusive' : location.hash || '#home';
   for (const link of document.querySelectorAll('nav a')) {
     link.classList.toggle('active', link.hash === hash);
   }
@@ -240,7 +267,7 @@ function render() {
   else if (hash === '#verbs') conjugate();
   else if (hash === '#workbook') workbook();
   else if (hash === '#zodiac') zodiac();
-  else if (hash === '#queer') queerGuide();
+  else if (hash === '#inclusive') inclusiveGuide();
   else if (hash === '#practice') practice();
   else if (hash === '#words') words();
   else notebook();
@@ -248,7 +275,7 @@ function render() {
 }
 
 function lessonLink(i) {
-  const status = progress.completed.includes(i) ? '✓' : progress.steps[i] ? 'Resume' : '→';
+  const status = progress.steps[i] !== undefined ? 'Resume' : progress.completed.includes(i) ? '✓' : '→';
   return `<button class="lesson" onclick="start(${i})">
     <span class="number">${String(order.indexOf(i) + 1).padStart(2, '0')}</span>
     ${lessons[i].title}<span>${status}</span></button>`;
@@ -261,10 +288,7 @@ const rounds = [0,4,9,1,5,6,2,7,3,8];
 function start(unit, mode = null) {
   const step = mode === null ? progress.steps[unit] || 0 : 0;
   session = {unit, mode, step, elapsed: 0, answers: new Map()};
-  if (mode === null) {
-    progress.current = unit;
-    save();
-  }
+  if (mode === null && progress.steps[unit] !== undefined) rememberCard(step);
   exercise();
 }
 
@@ -301,7 +325,7 @@ function exercise() {
     <button onclick="bookmark(${id}, this)">${saveLabel(id)}</button></div>`;
 
   main.innerHTML = `<div class="study">
-    <div class="row"><button onclick="render()">Save & exit</button>
+    <div class="row"><button onclick="exitLesson()">Save & exit</button>
       <small>${review ? 'Extra practice' : modes[kind]} · ${mode !== null ? pos+1 + ' / 4' : review ? step-39 : step+1 + ' / 40'}</small>
       <time></time></div>
     <small id="idle" hidden>Timer paused · Tap or scroll to resume</small>
@@ -391,10 +415,7 @@ function changeStep(step) {
   if (recorder?.state === 'recording') recorder.stop();
   session.step = step;
   lastAction = Date.now();
-  if (session.mode === null) {
-    progress.steps[session.unit] = step;
-    save();
-  }
+  rememberCard(step);
   exercise();
 }
 
@@ -444,7 +465,7 @@ function advance() {
     <div class="row"><button onclick="session.paused=false;changeStep(${step})">← Previous</button>
     <button onclick="session.paused=false;changeStep(${step+1})">${modes[cardType(step+1)]} →</button>
     ${ready ? '<button class="primary" onclick="finish('+unit+')">Complete lesson</button>' : ''}
-    <button onclick="progress.steps[${unit}]=${step+1};render()">Save & exit</button></div></div>`;
+    <button onclick="exitLesson()">Save & exit</button></div></div>`;
 }
 
 function finish(unit) {
@@ -452,8 +473,7 @@ function finish(unit) {
   delete progress.steps[unit];
   delete progress.seconds[unit + '-active'];
   delete progress.seconds[unit + '-study'];
-  const next = order.find(i => !progress.completed.includes(i));
-  progress.current = next ?? unit;
+  restoreLesson();
   save();
   render();
 }
@@ -483,6 +503,7 @@ setInterval(() => {
 }, 1000);
 
 function listen(id, speed = 1) {
+  if (session) rememberCard(session.step);
   const synth = window.speechSynthesis;
   if (!synth) {
     $('#status').textContent = 'Speech playback is unavailable in this browser.';

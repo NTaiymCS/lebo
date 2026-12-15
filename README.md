@@ -29,7 +29,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 
 ## Studying
 
-Each language has 30 lessons, including a series on queer conversations. Open **First 32 words & sentence builder** in the word list to work on sounds, word order and making requests.
+Each language has 30 lessons, including an Inclusive section on relationships and identity. Open **First 32 words & sentence builder** in the word list to work on sounds, word order and making requests.
 
 A full lesson has 40 steps. Aim for 15 minutes of guided study. After the core exercises, finish 15 minutes of active practice in total to mark the lesson complete. Extra rounds come in sets of four. The timer pauses after a minute without interaction or when you leave the tab. Use Practice for short drills without a time requirement.
 
